@@ -410,14 +410,30 @@
     },
     {
       "path": "schizophrenia_bank/templates/oet/Schizophrenia_diagnosis_review.oet",
-      "oetSha256": "45acdd089360a4e5417c964dd3869071a10ab5187f4f309b1dcc1e7228d33f64",
+      "oetSha256": "a96b42439a0c309fdf7e0524654cc4f3ad560bf4a214eec99e82c6c26ed18ec0",
       "oldOptSha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
       "newOptSha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
       "designerEditorOpened": "PASS",
       "semanticChangesOutsideDescription": [],
       "schema": "PASS",
       "nativeCompile": "PASS",
-      "webTemplateGeneration": "PASS"
+      "webTemplateGeneration": "PASS",
+      "namespaceIndexingCheck": "PASS",
+      "testedRepositoryCommit": "74885ba0e51d1f424e9bd6449f398604b14f9e6c"
     }
-  ]
+  ],
+  "finalRepositoryAnalysis": {
+    "commit": "74885ba0e51d1f424e9bd6449f398604b14f9e6c",
+    "archetypes": {
+      "total": 11,
+      "valid": 11
+    },
+    "templates": {
+      "total": 7,
+      "valid": 7
+    },
+    "compositionTemplates": 7,
+    "embeddableTemplates": 0
+  },
+  "designerIndexingCorrection": "Declared xmlns:xsi directly on definition rather than only on template. This metadata-only change turned the schizophrenia OET icon green and corrected repository indexing; no source or clinical constraint changed."
 }
