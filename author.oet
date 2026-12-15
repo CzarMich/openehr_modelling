@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="openEHR/v1/Template">
+  <id>f7afdb86-88be-4859-a542-f04cff1a156c</id>
+  <name>Modeller import diagnostic author</name>
+  <description>
+    <original_author><item><key>generator</key><value>Modeller import diagnostic</value></item></original_author><lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Modeller import diagnostic author</purpose>
+    <use/><misuse/></details>
+  </description>
+  <definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1" concept_name="Encounter">
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" concept_name="Problem/Diagnosis" path="/content"/>
+  </definition>
+</template>
