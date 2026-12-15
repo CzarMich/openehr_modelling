@@ -14,6 +14,7 @@
         "repository": "476432ac-3814-4365-9c3a-6f4c8b888c28",
         "sha256": "4a168ceffe3634525872f3182543eac2d3a46882b2d5f588ff24b4891e28c63e"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-ACTION.procedure.v1.adl",
       "sha256": "4a168ceffe3634525872f3182543eac2d3a46882b2d5f588ff24b4891e28c63e"
     },
     {
@@ -30,16 +31,25 @@
         "repository": "476432ac-3814-4365-9c3a-6f4c8b888c28",
         "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
       "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
     }
   ],
   "clinicalApproval": false,
   "compilation": {
+    "archetypeDesignerEvidence": {
+      "repositoryCommit": "8ceeec56368781e011cf3c60942f2bf7efd8c4c5",
+      "scope": "Opened the exact raw OET from a complete GitHub-connected repository in the Definition editor; not clinical approval or semantic OPT export equivalence.",
+      "version": "1.25.17"
+    },
+    "archetypeDesignerImport": "PASS",
     "checks": {
       "adl14_parse": "PASS",
       "clinical_review": "NOT_EXECUTED",
+      "declared_language_release_qualification": "NOT_EXECUTED",
       "external_terminology": "NOT_EXECUTED",
       "full_aom_semantics": "NOT_EXECUTED",
+      "multilingual_terms": "OPEN_FINDINGS",
       "oet_application": "PASS",
       "opt14_xml_schema": "PASS",
       "rm_structure_profile": "PASS",
@@ -49,26 +59,31 @@
       "Explicit legacy compatibility profile; not complete AOM conformance.",
       "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
     ],
-    "outputSha256": "51f0a60a1b9cf9f8f3fa9f54b36c7561f3b8720f01caca649efd1a6700a7a72e",
+    "oetSchema": {
+      "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a",
+      "source": "openEHR/specifications-ITS-XML",
+      "status": "PASS"
+    },
+    "outputSha256": "2459a84fb63c447ccdcf8406cf3a1f454a461da1656da4c64bfe2796ac038633",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/Wound_care_procedure.opt",
-      "sha256": "51f0a60a1b9cf9f8f3fa9f54b36c7561f3b8720f01caca649efd1a6700a7a72e"
+      "sha256": "2459a84fb63c447ccdcf8406cf3a1f454a461da1656da4c64bfe2796ac038633"
     },
     {
       "kind": "web_template",
       "path": "data/json/web-templates/Wound_care_procedure.webtemplate.json",
-      "sha256": "1f5fc8c81228e22c9636729f997f85d6f3e9fadb4ef654109875b12dea61dc21"
+      "sha256": "c7066a29739cb6b584bb99e033ea760815cb3e38b91f1273eb6e21e41e579288"
     }
   ],
   "schema": "openehr-template-package/2",
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/Wound_care_procedure.oet",
-    "sha256": "046404ab78aca12b619e7278781d80332b38f8e2313db995a1c106cfadac727b"
+    "sha256": "b43b829d2a48f43cad28e0065113113a6871f8451e667a2644cd0ac578a00f6f"
   },
   "versioning": "git-history-stable-paths"
 }

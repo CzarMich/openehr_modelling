@@ -1,0 +1,439 @@
+{
+  "status": "TECHNICAL_REPAIR",
+  "clinicalApproval": false,
+  "target": "tools.openehr.org/designer",
+  "designerVersion": "1.25.17",
+  "testedRepositoryCommit": "8ceeec56368781e011cf3c60942f2bf7efd8c4c5",
+  "rootCause": "Repository-wide duplicate archetype identifiers. Adding second Encounter and Problem/Diagnosis sources to an otherwise working GitHub repository reproduced the identical NullPointerException. Removing duplicates restored opening.",
+  "independentSchemaDefect": "All five original OET descriptions omitted schema-required use/misuse elements.",
+  "canonicalSources": [
+    {
+      "identifier": "openEHR-EHR-COMPOSITION.encounter.v1",
+      "removedDuplicate": "schizophrenia_bank/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "removedSha256": "0f04e792d72931a2306890ccb7e716e6ce2dcac2fa1ce324cb20e317276be554",
+      "canonicalPath": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "canonicalSha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141",
+      "difference": "One extra blank line before ontology in the retained canonical source; all other source bytes identical."
+    },
+    {
+      "identifier": "openEHR-EHR-EVALUATION.problem_diagnosis.v1",
+      "removedDuplicate": "schizophrenia_bank/archetypes/openEHR-EHR-EVALUATION.problem_diagnosis.v1.adl",
+      "removedSha256": "31b9295dccfa9d609e239e5ce7441131b84b82cbea81a044abf3dbc6587e21bb",
+      "canonicalPath": "AKII/archetypes/openEHR-EHR-EVALUATION.problem_diagnosis.v1.adl",
+      "canonicalSha256": "1abbe988bd8a4e040c93c5a2c9e74e2c620fa6704400060bd9f091b9410156ba",
+      "difference": "One extra blank line before ontology in the retained canonical source; all other source bytes identical."
+    }
+  ],
+  "packages": [
+    {
+      "path": "AKII/templates/oet/AKI_longitudinal_observations.oet",
+      "oetSha256": "c9bf9557ea1c3d4228038f26849f64facc74ebfd95790103355f73ebe392afe4",
+      "oldOptSha256": "e75aaff225bcb973bb924be29de501be71672e9f4f2ba42ed89893c6e686b4f9",
+      "newOptSha256": "9c99cc9bde9fdac1ca813f93929bcf1dcd17125cd8af1bb6deda6270e081bec1",
+      "designerEditorOpened": "PASS",
+      "semanticChangesOutsideDescription": [
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/attributes[3]/children[2]/attributes[3]/children[3]/attributes[4]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[3]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[3]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[5]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[5]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        }
+      ],
+      "schema": "PASS",
+      "nativeCompile": "PASS",
+      "webTemplateGeneration": "PASS"
+    },
+    {
+      "path": "AKII/templates/oet/Hypertension_clinical_review.oet",
+      "oetSha256": "99619f9cd2b39f35abcb7658746f78e49c1c77c772ade47a2c09aa9f6a26c646",
+      "oldOptSha256": "ee9969148f3b52a64598d2b1d35205a0233a9d771bb1e6f1980ac6b5584d418f",
+      "newOptSha256": "09910cc742280c61b68851e3dc161c0e3289cc97e855e49fe612003a5e86acdd",
+      "designerEditorOpened": "PASS",
+      "semanticChangesOutsideDescription": [
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/attributes[3]/children[2]/attributes[3]/children[3]/attributes[4]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[3]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[3]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/attributes[3]/children[2]/attributes[3]/children[10]/attributes[3]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/attributes[3]/children[2]/attributes[3]/children[6]/attributes[3]/children[9]/attributes[3]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[5]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[5]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        }
+      ],
+      "schema": "PASS",
+      "nativeCompile": "PASS",
+      "webTemplateGeneration": "PASS"
+    },
+    {
+      "path": "AKII/templates/oet/Hypertension_diagnosis_and_longitudinal_monitoring.oet",
+      "oetSha256": "b374ee31ed90f813c0a4882bf42186fea93d5dfed71151ab341542a177fb41d5",
+      "oldOptSha256": "44af6100ff25d90b92de9a1aff5916120c70c175579ddfcb3b01c8cbd89c5a16",
+      "newOptSha256": "dbe4b02dd7f9a253eb000e75da955a553161bcc7d587d1a250b7d9e5d1455871",
+      "designerEditorOpened": "PASS",
+      "semanticChangesOutsideDescription": [
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/attributes[3]/children[2]/attributes[3]/children[3]/attributes[4]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[3]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[3]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/attributes[3]/children[2]/attributes[3]/children[10]/attributes[3]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/attributes[3]/children[2]/attributes[3]/children[6]/attributes[3]/children[9]/attributes[3]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[4]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[5]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[5]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        }
+      ],
+      "schema": "PASS",
+      "nativeCompile": "PASS",
+      "webTemplateGeneration": "PASS"
+    },
+    {
+      "path": "AKII/templates/oet/Wound_care_procedure.oet",
+      "oetSha256": "b43b829d2a48f43cad28e0065113113a6871f8451e667a2644cd0ac578a00f6f",
+      "oldOptSha256": "51f0a60a1b9cf9f8f3fa9f54b36c7561f3b8720f01caca649efd1a6700a7a72e",
+      "newOptSha256": "2459a84fb63c447ccdcf8406cf3a1f454a461da1656da4c64bfe2796ac038633",
+      "designerEditorOpened": "PASS",
+      "semanticChangesOutsideDescription": [
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/attributes[4]/children[2]/attributes[3]/children[17]/attributes[3]/children[2]/attributes[3]/children[2]/rm_type_name[0]",
+          "before": [
+            "duration",
+            []
+          ],
+          "after": [
+            "DURATION",
+            []
+          ]
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper[5]",
+          "before": [
+            "1",
+            []
+          ],
+          "after": null
+        },
+        {
+          "path": "/definition[5]/attributes[5]/children[2]/occurrences[1]/upper_unbounded[3]",
+          "before": [
+            "false",
+            []
+          ],
+          "after": [
+            "true",
+            []
+          ]
+        }
+      ],
+      "schema": "PASS",
+      "nativeCompile": "PASS",
+      "webTemplateGeneration": "PASS"
+    },
+    {
+      "path": "schizophrenia_bank/templates/oet/Schizophrenia_diagnosis_review.oet",
+      "oetSha256": "a96b42439a0c309fdf7e0524654cc4f3ad560bf4a214eec99e82c6c26ed18ec0",
+      "oldOptSha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
+      "newOptSha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
+      "designerEditorOpened": "PASS",
+      "semanticChangesOutsideDescription": [],
+      "schema": "PASS",
+      "nativeCompile": "PASS",
+      "webTemplateGeneration": "PASS",
+      "namespaceIndexingCheck": "PASS",
+      "testedRepositoryCommit": "74885ba0e51d1f424e9bd6449f398604b14f9e6c"
+    }
+  ],
+  "finalRepositoryAnalysis": {
+    "commit": "74885ba0e51d1f424e9bd6449f398604b14f9e6c",
+    "archetypes": {
+      "total": 11,
+      "valid": 11
+    },
+    "templates": {
+      "total": 7,
+      "valid": 7
+    },
+    "compositionTemplates": 7,
+    "embeddableTemplates": 0
+  },
+  "designerIndexingCorrection": "Declared xmlns:xsi directly on definition rather than only on template. This metadata-only change turned the schizophrenia OET icon green and corrected repository indexing; no source or clinical constraint changed."
+}
