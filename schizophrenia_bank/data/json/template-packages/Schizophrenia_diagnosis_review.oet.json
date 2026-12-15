@@ -31,6 +31,7 @@
   ],
   "clinicalApproval": false,
   "compilation": {
+    "archetypeDesignerImport": "NOT_EXECUTED",
     "checks": {
       "adl14_parse": "PASS",
       "clinical_review": "NOT_EXECUTED",
@@ -47,22 +48,13 @@
       "Explicit legacy compatibility profile; not complete AOM conformance.",
       "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
     ],
-    "outputSha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
-    "profile": "OET14_COMPILATION_RM_STRUCTURE",
     "oetSchema": {
       "status": "PASS",
       "source": "openEHR/specifications-ITS-XML",
       "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a"
     },
-    "archetypeDesignerImport": "NOT_EXECUTED",
-    "compilerSource": {
-      "repository": "CzarMich/openehr_FHIR_Modeller",
-      "revision": "6c1516df513d97325264d8dae783e95516441d4f",
-      "execution": "isolated-dev-native-jvm",
-      "archie": "3.20.0",
-      "sdk": "2.35.0",
-      "java": "21.0.13.1"
-    }
+    "outputSha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
+    "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
@@ -80,7 +72,7 @@
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/Schizophrenia_diagnosis_review.oet",
-    "sha256": "c915103466424a13cfdce88351ea5ca19c9e1d64532a74213e40950b8c32a384"
+    "sha256": "45acdd089360a4e5417c964dd3869071a10ab5187f4f309b1dcc1e7228d33f64"
   },
   "versioning": "git-history-stable-paths"
 }
