@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<template xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="openEHR/v1/Template">
+<template xmlns="openEHR/v1/Template">
   <id>49dfc07e-45e8-4737-8ad9-f6451b17bbda</id>
   <name>Schizophrenia diagnosis review — synthetic draft</name>
   <description>
@@ -8,7 +8,7 @@
       <purpose>Draft model: Schizophrenia diagnosis review — synthetic draft</purpose>
     <use/><misuse/></details>
   </description>
-  <definition xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1" concept_name="Encounter">
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1" concept_name="Encounter">
     <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" concept_name="Problem/Diagnosis" path="/content"/>
   </definition>
 </template>

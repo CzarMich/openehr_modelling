@@ -24,8 +24,8 @@
   "clinicalApproval": false,
   "compilation": {
     "archetypeDesignerEvidence": {
-      "repositoryCommit": "8ceeec56368781e011cf3c60942f2bf7efd8c4c5",
-      "scope": "Opened the exact raw OET from a complete GitHub-connected repository in the Definition editor; not clinical approval or semantic OPT export equivalence.",
+      "repositoryCommit": "74885ba0e51d1f424e9bd6449f398604b14f9e6c",
+      "scope": "Opened raw OET from GitHub-connected repository; full repository analysis reports 7/7 valid templates, 11/11 valid archetypes, 7 compositions and no embeddables. Not clinical approval or semantic OPT export equivalence.",
       "version": "1.25.17"
     },
     "archetypeDesignerImport": "PASS",
@@ -69,7 +69,7 @@
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/Schizophrenia_diagnosis_review.oet",
-    "sha256": "45acdd089360a4e5417c964dd3869071a10ab5187f4f309b1dcc1e7228d33f64"
+    "sha256": "a96b42439a0c309fdf7e0524654cc4f3ad560bf4a214eec99e82c6c26ed18ec0"
   },
   "versioning": "git-history-stable-paths"
 }
