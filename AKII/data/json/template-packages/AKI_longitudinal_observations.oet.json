@@ -15,6 +15,7 @@
         "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141",
         "source": "https://ckm.openehr.org/ckm/rest/"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
       "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
     },
     {
@@ -32,6 +33,7 @@
         "sha256": "71b9145c300bd9893c7d3093735c10f376b4817155a99e631790e7f1858e9257",
         "source": "https://ckm.openehr.org/ckm/rest/"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.blood_pressure.v2.adl",
       "sha256": "71b9145c300bd9893c7d3093735c10f376b4817155a99e631790e7f1858e9257"
     },
     {
@@ -49,6 +51,7 @@
         "sha256": "b32f1acbb84ea9e05eed91d10d0161cc4a9a17dcf33b460666bfc88d78100d7d",
         "source": "https://ckm.openehr.org/ckm/rest/"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.body_weight.v2.adl",
       "sha256": "b32f1acbb84ea9e05eed91d10d0161cc4a9a17dcf33b460666bfc88d78100d7d"
     },
     {
@@ -66,6 +69,7 @@
         "sha256": "0626b8e16a8d81d86812125e268fba7a49efcdbefa72defbebfdf2a2634b1438",
         "source": "https://ckm.openehr.org/ckm/rest/"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.fluid_output.v1.adl",
       "sha256": "0626b8e16a8d81d86812125e268fba7a49efcdbefa72defbebfdf2a2634b1438"
     },
     {
@@ -83,16 +87,25 @@
         "sha256": "faaa029fe528f0b8c2c4612bbc213afc7830cacc0d3ea10686c13a934856a413",
         "source": "https://ckm.openehr.org/ckm/rest/"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.laboratory_test_result.v1.adl",
       "sha256": "faaa029fe528f0b8c2c4612bbc213afc7830cacc0d3ea10686c13a934856a413"
     }
   ],
   "clinicalApproval": false,
   "compilation": {
+    "archetypeDesignerEvidence": {
+      "repositoryCommit": "8ceeec56368781e011cf3c60942f2bf7efd8c4c5",
+      "scope": "Opened the exact raw OET from a complete GitHub-connected repository in the Definition editor; not clinical approval or semantic OPT export equivalence.",
+      "version": "1.25.17"
+    },
+    "archetypeDesignerImport": "PASS",
     "checks": {
       "adl14_parse": "PASS",
       "clinical_review": "NOT_EXECUTED",
+      "declared_language_release_qualification": "NOT_EXECUTED",
       "external_terminology": "NOT_EXECUTED",
       "full_aom_semantics": "NOT_EXECUTED",
+      "multilingual_terms": "OPEN_FINDINGS",
       "oet_application": "PASS",
       "opt14_xml_schema": "PASS",
       "rm_structure_profile": "PASS",
@@ -102,26 +115,31 @@
       "Explicit legacy compatibility profile; not complete AOM conformance.",
       "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
     ],
-    "outputSha256": "e75aaff225bcb973bb924be29de501be71672e9f4f2ba42ed89893c6e686b4f9",
+    "oetSchema": {
+      "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a",
+      "source": "openEHR/specifications-ITS-XML",
+      "status": "PASS"
+    },
+    "outputSha256": "9c99cc9bde9fdac1ca813f93929bcf1dcd17125cd8af1bb6deda6270e081bec1",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/AKI_longitudinal_observations.opt",
-      "sha256": "e75aaff225bcb973bb924be29de501be71672e9f4f2ba42ed89893c6e686b4f9"
+      "sha256": "9c99cc9bde9fdac1ca813f93929bcf1dcd17125cd8af1bb6deda6270e081bec1"
     },
     {
       "kind": "web_template",
       "path": "data/json/web-templates/AKI_longitudinal_observations.webtemplate.json",
-      "sha256": "7e86632c0ced265cc46598cd573e16d772e0b5f8e8e36b22eaf1cace23167ec5"
+      "sha256": "0ef9968144186fa84e97be81fe1ac1b0f90d310c0af23b8f1eadef0a00d4e7bb"
     }
   ],
   "schema": "openehr-template-package/2",
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/AKI_longitudinal_observations.oet",
-    "sha256": "8c34535432e84c8da0311cfaa72361f480400378ed3e9f66e4dbe0485cf6526d"
+    "sha256": "c9bf9557ea1c3d4228038f26849f64facc74ebfd95790103355f73ebe392afe4"
   },
   "versioning": "git-history-stable-paths"
 }

@@ -14,6 +14,7 @@
         "repository": "476432ac-3814-4365-9c3a-6f4c8b888c28",
         "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
       "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
     },
     {
@@ -30,6 +31,7 @@
         "repository": "476432ac-3814-4365-9c3a-6f4c8b888c28",
         "sha256": "daaa1fc3896f903e245d42569dd608fc5df3abba0584f0d1a0225693deeb1fb6"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-EVALUATION.clinical_synopsis.v1.adl",
       "sha256": "daaa1fc3896f903e245d42569dd608fc5df3abba0584f0d1a0225693deeb1fb6"
     },
     {
@@ -46,6 +48,7 @@
         "repository": "476432ac-3814-4365-9c3a-6f4c8b888c28",
         "sha256": "78ee272902eda43addb67a74ee9b492c4c55e0866bd9627f303cf2d7adae4700"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-EVALUATION.medication_summary.v1.adl",
       "sha256": "78ee272902eda43addb67a74ee9b492c4c55e0866bd9627f303cf2d7adae4700"
     },
     {
@@ -62,6 +65,7 @@
         "repository": "476432ac-3814-4365-9c3a-6f4c8b888c28",
         "sha256": "1abbe988bd8a4e040c93c5a2c9e74e2c620fa6704400060bd9f091b9410156ba"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-EVALUATION.problem_diagnosis.v1.adl",
       "sha256": "1abbe988bd8a4e040c93c5a2c9e74e2c620fa6704400060bd9f091b9410156ba"
     },
     {
@@ -78,16 +82,25 @@
         "repository": "476432ac-3814-4365-9c3a-6f4c8b888c28",
         "sha256": "71b9145c300bd9893c7d3093735c10f376b4817155a99e631790e7f1858e9257"
       },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.blood_pressure.v2.adl",
       "sha256": "71b9145c300bd9893c7d3093735c10f376b4817155a99e631790e7f1858e9257"
     }
   ],
   "clinicalApproval": false,
   "compilation": {
+    "archetypeDesignerEvidence": {
+      "repositoryCommit": "8ceeec56368781e011cf3c60942f2bf7efd8c4c5",
+      "scope": "Opened the exact raw OET from a complete GitHub-connected repository in the Definition editor; not clinical approval or semantic OPT export equivalence.",
+      "version": "1.25.17"
+    },
+    "archetypeDesignerImport": "PASS",
     "checks": {
       "adl14_parse": "PASS",
       "clinical_review": "NOT_EXECUTED",
+      "declared_language_release_qualification": "NOT_EXECUTED",
       "external_terminology": "NOT_EXECUTED",
       "full_aom_semantics": "NOT_EXECUTED",
+      "multilingual_terms": "OPEN_FINDINGS",
       "oet_application": "PASS",
       "opt14_xml_schema": "PASS",
       "rm_structure_profile": "PASS",
@@ -97,26 +110,31 @@
       "Explicit legacy compatibility profile; not complete AOM conformance.",
       "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
     ],
-    "outputSha256": "44af6100ff25d90b92de9a1aff5916120c70c175579ddfcb3b01c8cbd89c5a16",
+    "oetSchema": {
+      "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a",
+      "source": "openEHR/specifications-ITS-XML",
+      "status": "PASS"
+    },
+    "outputSha256": "dbe4b02dd7f9a253eb000e75da955a553161bcc7d587d1a250b7d9e5d1455871",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/Hypertension_diagnosis_and_longitudinal_monitoring.opt",
-      "sha256": "44af6100ff25d90b92de9a1aff5916120c70c175579ddfcb3b01c8cbd89c5a16"
+      "sha256": "dbe4b02dd7f9a253eb000e75da955a553161bcc7d587d1a250b7d9e5d1455871"
     },
     {
       "kind": "web_template",
       "path": "data/json/web-templates/Hypertension_diagnosis_and_longitudinal_monitoring.webtemplate.json",
-      "sha256": "e7590805d8114251fd6d4244e8c5b8db6456fa2ee9c1020aa36ac4cf930aabbb"
+      "sha256": "48b768d0fe6423a998f427a1337bf7e59db3031752d222ddaeb87f63fee28c95"
     }
   ],
   "schema": "openehr-template-package/2",
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/Hypertension_diagnosis_and_longitudinal_monitoring.oet",
-    "sha256": "405e6566e5cc5002dfbad1d18c85a78ed044994dd1247eb170d20321969efac5"
+    "sha256": "b374ee31ed90f813c0a4882bf42186fea93d5dfed71151ab341542a177fb41d5"
   },
   "versioning": "git-history-stable-paths"
 }

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <template xmlns="openEHR/v1/Template">
   <id>925f5e4f-cc13-4eec-a26e-0aae8c4a9047</id>
   <name>Hypertension diagnosis and longitudinal monitoring</name>
@@ -6,7 +6,7 @@
     <lifecycle_state>Initial</lifecycle_state>
     <details>
       <purpose>Draft model: Hypertension diagnosis and longitudinal monitoring</purpose>
-    </details>
+    <use/><misuse/></details>
   </description>
   <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
     <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2" path="/content"/>

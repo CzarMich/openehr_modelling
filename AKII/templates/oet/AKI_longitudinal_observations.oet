@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <template xmlns="openEHR/v1/Template">
   <id>1bb4423a-13c0-47a3-a662-9fd934eca6e6</id>
   <name>AKI longitudinal observations</name>
@@ -6,7 +6,7 @@
     <lifecycle_state>Initial</lifecycle_state>
     <details>
       <purpose>Draft model: AKI longitudinal observations</purpose>
-    </details>
+    <use/><misuse/></details>
   </description>
   <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
     <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2" path="/content"/>
