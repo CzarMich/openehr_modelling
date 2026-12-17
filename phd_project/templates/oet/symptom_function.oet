@@ -1,0 +1,17 @@
+<template xmlns="openEHR/v1/Template">
+  <id>6a53ccff-f2b2-45fe-9ade-3f3d2e0425bc</id>
+  <name>Symptom and function assessment</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Symptom and function assessment</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.story.v1" path="/content" />
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/content" />
+    <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.functional_ability.v0" path="/content" />
+  </definition>
+</template>
