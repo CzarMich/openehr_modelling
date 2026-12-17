@@ -1,0 +1,16 @@
+<template xmlns="openEHR/v1/Template">
+  <id>485b263e-e467-4eb3-bd7b-8a7f61dd261a</id>
+  <name>Adverse effects</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Adverse effects</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.adverse_reaction_risk.v2" path="/content" />
+    <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.adverse_reaction_monitoring.v1" path="/content" />
+  </definition>
+</template>
