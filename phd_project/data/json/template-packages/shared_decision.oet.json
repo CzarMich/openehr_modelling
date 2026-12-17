@@ -1,0 +1,98 @@
+{
+  "archetypes": [
+    {
+      "git_blob": {
+        "sha1": "1f8c252f6f1da01429abdc7db35898bf42e0dafe",
+        "sha256": "aeecdaff7f15795c4aa9196b189f059590a6543c40811b93167e6e46a54e6c49"
+      },
+      "identifier": "openEHR-EHR-COMPOSITION.encounter.v1",
+      "path": "archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+        "ref": "f7d08b6e866e50496b42bcda0d001b503228e4ee",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+    },
+    {
+      "git_blob": {
+        "sha1": "ed3d4395323094c02955c797bc38c9b0d0edaf63",
+        "sha256": "7782e559947b567043c5bd0f52e349be9e9b9424e877a855a43ed1c457330d06"
+      },
+      "identifier": "openEHR-EHR-EVALUATION.clinical_synopsis.v1",
+      "path": "archetypes/openEHR-EHR-EVALUATION.clinical_synopsis.v1.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-EVALUATION.clinical_synopsis.v1.adl",
+        "ref": "f7d08b6e866e50496b42bcda0d001b503228e4ee",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "daaa1fc3896f903e245d42569dd608fc5df3abba0584f0d1a0225693deeb1fb6"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-EVALUATION.clinical_synopsis.v1.adl",
+      "sha256": "daaa1fc3896f903e245d42569dd608fc5df3abba0584f0d1a0225693deeb1fb6"
+    },
+    {
+      "git_blob": {
+        "sha1": "e78ac0ffe7c3471e223f2ffc82d85cafa95dc418",
+        "sha256": "2434ed13772a5f8f5da842b3cc53c0457579a3e5814ddd59824283278d0365b1"
+      },
+      "identifier": "openEHR-EHR-EVALUATION.goal.v1",
+      "path": "archetypes/openEHR-EHR-EVALUATION.goal.v1.adl",
+      "provenance": {
+        "requested_identifier": "openEHR-EHR-EVALUATION.goal.v1",
+        "sha256": "8233eb9f551696da8c552bb8655c61810f9c418f650849048bea9d68588c944f",
+        "source": "configured-ckm"
+      },
+      "sha256": "8233eb9f551696da8c552bb8655c61810f9c418f650849048bea9d68588c944f"
+    }
+  ],
+  "clinicalApproval": false,
+  "compilation": {
+    "archetypeDesignerImport": "NOT_EXECUTED",
+    "checks": {
+      "adl14_parse": "PASS",
+      "clinical_review": "NOT_EXECUTED",
+      "declared_language_release_qualification": "NOT_EXECUTED",
+      "external_terminology": "NOT_EXECUTED",
+      "full_aom_semantics": "NOT_EXECUTED",
+      "multilingual_terms": "OPEN_FINDINGS",
+      "oet_application": "PASS",
+      "opt14_xml_schema": "PASS",
+      "rm_structure_profile": "PASS",
+      "web_template_generation": "PASS"
+    },
+    "limitations": [
+      "Explicit legacy compatibility profile; not complete AOM conformance.",
+      "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
+    ],
+    "oetSchema": {
+      "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a",
+      "source": "openEHR/specifications-ITS-XML",
+      "status": "PASS"
+    },
+    "outputSha256": "f7a1eae1fe08a61722e283404c5594f66b1500b88107d0e3d903f847a3edfe41",
+    "profile": "OET14_COMPILATION_RM_STRUCTURE"
+  },
+  "generated": [
+    {
+      "kind": "opt",
+      "path": "templates/opt/shared_decision.opt",
+      "sha256": "f7a1eae1fe08a61722e283404c5594f66b1500b88107d0e3d903f847a3edfe41"
+    },
+    {
+      "kind": "web_template",
+      "path": "data/json/web-templates/shared_decision.webtemplate.json",
+      "sha256": "5f49f03d0dbbf7074cb34471aced9c1adbc4e5033167a48278f52ac4202e6bf4"
+    }
+  ],
+  "schema": "openehr-template-package/2",
+  "status": "DRAFT",
+  "template": {
+    "path": "templates/oet/shared_decision.oet",
+    "sha256": "266b9f4b5a7a59549d68f49ccd022787152651d17fba89ba22ff55785ca958c2"
+  },
+  "versioning": "git-history-stable-paths"
+}

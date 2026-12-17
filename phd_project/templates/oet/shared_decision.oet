@@ -1,0 +1,16 @@
+<template xmlns="openEHR/v1/Template">
+  <id>14a71b4f-d481-4f9d-b046-064f681f7995</id>
+  <name>Shared decisions and preferences</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Shared decisions and preferences</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.goal.v1" path="/content" />
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/content" />
+  </definition>
+</template>
