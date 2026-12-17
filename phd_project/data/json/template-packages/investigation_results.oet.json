@@ -10,12 +10,88 @@
       "provenance": {
         "kind": "personal_repository",
         "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
-        "ref": "6e091312c42f612d5a1d6103d33382feae68be72",
+        "ref": "bacb26709c045f73e33a7679e4c6633fda0443e0",
         "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
         "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
       },
       "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
       "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+    },
+    {
+      "git_blob": {
+        "sha1": "a72a04d10143401e3daf02c94b3741121bf2dc86",
+        "sha256": "315263750c15074b8d041db6e8e028fa29d6c9e8e000f5b3b37db2e6a987e64c"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.blood_pressure.v2",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.blood_pressure.v2.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-OBSERVATION.blood_pressure.v2.adl",
+        "ref": "bacb26709c045f73e33a7679e4c6633fda0443e0",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "71b9145c300bd9893c7d3093735c10f376b4817155a99e631790e7f1858e9257"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.blood_pressure.v2.adl",
+      "sha256": "71b9145c300bd9893c7d3093735c10f376b4817155a99e631790e7f1858e9257"
+    },
+    {
+      "git_blob": {
+        "sha1": "1181fd518ebd9a4526a8d2f3dd2a57f8b85dffa2",
+        "sha256": "b22e63a5c1b0708698db87761c7392966c0fc354270844774c98130aebbc8fca"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.body_mass_index.v2",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.body_mass_index.v2.adl",
+      "provenance": {
+        "requested_identifier": "openEHR-EHR-OBSERVATION.body_mass_index.v2",
+        "sha256": "593bf3331e27bfc351942fdf1a34c4b2838abea0947a7dadf75613791fe2eb94",
+        "source": "configured-ckm"
+      },
+      "sha256": "593bf3331e27bfc351942fdf1a34c4b2838abea0947a7dadf75613791fe2eb94"
+    },
+    {
+      "git_blob": {
+        "sha1": "c21534283e8dd62ba28f0bc2f5009877c43df501",
+        "sha256": "28ca4f733a0614a2b0d7d3939975bde0a4ebb40870326c77f7565e20e8d718e6"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.body_weight.v2",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.body_weight.v2.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-OBSERVATION.body_weight.v2.adl",
+        "ref": "bacb26709c045f73e33a7679e4c6633fda0443e0",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "b32f1acbb84ea9e05eed91d10d0161cc4a9a17dcf33b460666bfc88d78100d7d"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.body_weight.v2.adl",
+      "sha256": "b32f1acbb84ea9e05eed91d10d0161cc4a9a17dcf33b460666bfc88d78100d7d"
+    },
+    {
+      "git_blob": {
+        "sha1": "c0f130d0fd290e1f27a0d9fd2c41cb9421d2f015",
+        "sha256": "f16699e5bfe50afc4346bf735a4f040a2e0842d061e5700ce182b2a14b571c49"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.ecg_result.v1",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.ecg_result.v1.adl",
+      "provenance": {
+        "requested_identifier": "openEHR-EHR-OBSERVATION.ecg_result.v1",
+        "sha256": "a4f1315f4e8baf7ccd613360bf1dec4605df1f1d8b71e2ea27fb7e20ef6204e1",
+        "source": "configured-ckm"
+      },
+      "sha256": "a4f1315f4e8baf7ccd613360bf1dec4605df1f1d8b71e2ea27fb7e20ef6204e1"
+    },
+    {
+      "git_blob": {
+        "sha1": "675c7601cca1496e3d8d3b11d59e973d8c6a9fbe",
+        "sha256": "c78e6d42d2922269cba430b32f5e0cd9c71d57a60d226562a85c5dd8dea2a16f"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.height.v2",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.height.v2.adl",
+      "provenance": {
+        "requested_identifier": "openEHR-EHR-OBSERVATION.height.v2",
+        "sha256": "49d5ad66c3d78b99c3ae4442f772e7b35b4b59cfc99395d12374cddc140a1dc6",
+        "source": "configured-ckm"
+      },
+      "sha256": "49d5ad66c3d78b99c3ae4442f772e7b35b4b59cfc99395d12374cddc140a1dc6"
     },
     {
       "git_blob": {
@@ -27,12 +103,40 @@
       "provenance": {
         "kind": "personal_repository",
         "path": "AKII/archetypes/openEHR-EHR-OBSERVATION.laboratory_test_result.v1.adl",
-        "ref": "6e091312c42f612d5a1d6103d33382feae68be72",
+        "ref": "bacb26709c045f73e33a7679e4c6633fda0443e0",
         "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
         "sha256": "faaa029fe528f0b8c2c4612bbc213afc7830cacc0d3ea10686c13a934856a413"
       },
       "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.laboratory_test_result.v1.adl",
       "sha256": "faaa029fe528f0b8c2c4612bbc213afc7830cacc0d3ea10686c13a934856a413"
+    },
+    {
+      "git_blob": {
+        "sha1": "1e440e5075e601acf006536f5e5b2d881d2d7600",
+        "sha256": "6964ddac289e6d60f8266b89d24fe99274d776cbab68657687b88651f0ae9c6a"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.pulse.v2",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.pulse.v2.adl",
+      "provenance": {
+        "requested_identifier": "openEHR-EHR-OBSERVATION.pulse.v2",
+        "sha256": "5c1da0873c11f666894a88e22d3c107d4eacce55d3889b53ed14c882e0d86aad",
+        "source": "configured-ckm"
+      },
+      "sha256": "5c1da0873c11f666894a88e22d3c107d4eacce55d3889b53ed14c882e0d86aad"
+    },
+    {
+      "git_blob": {
+        "sha1": "6836da2d593356687627809a633000e36b5a6547",
+        "sha256": "a2b40f31c6a0c3f895470eacaf0c12a6e0539730e4ba932745526e5c0b0593e1"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.respiration.v2",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.respiration.v2.adl",
+      "provenance": {
+        "requested_identifier": "openEHR-EHR-OBSERVATION.respiration.v2",
+        "sha256": "3d058ec7e65f6e325a71224709a607cea67e10d7ca5992be143308727c60f6cd",
+        "source": "configured-ckm"
+      },
+      "sha256": "3d058ec7e65f6e325a71224709a607cea67e10d7ca5992be143308727c60f6cd"
     }
   ],
   "clinicalApproval": false,
@@ -59,26 +163,26 @@
       "source": "openEHR/specifications-ITS-XML",
       "status": "PASS"
     },
-    "outputSha256": "f497432616908039b8bba0f473947c7b7a9cc63e1db7a0a9e5d4f04af83d87b0",
+    "outputSha256": "5a9f6fb6097227f4db327c30136d0b281711d60aa1a3d4205084948e6e6bdb32",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/investigation_results.opt",
-      "sha256": "f497432616908039b8bba0f473947c7b7a9cc63e1db7a0a9e5d4f04af83d87b0"
+      "sha256": "5a9f6fb6097227f4db327c30136d0b281711d60aa1a3d4205084948e6e6bdb32"
     },
     {
       "kind": "web_template",
       "path": "data/json/web-templates/investigation_results.webtemplate.json",
-      "sha256": "f12c82eee07cc155a1489b6acc3f898efe1c7dd21f70cd9a86891e06380c0db5"
+      "sha256": "cfd51676c3c696cdf600f0625863a4270b608d359e3b9beaf8328c8a81a52415"
     }
   ],
   "schema": "openehr-template-package/2",
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/investigation_results.oet",
-    "sha256": "f7621461bd23872de3e8346d4643a52293f3d1875647cad85bb85ecab1de78a7"
+    "sha256": "edc453ad0595ef7199b946a2d8733eeb1c810c7f1d1ebb1477125ec2e44a503b"
   },
   "versioning": "git-history-stable-paths"
 }
