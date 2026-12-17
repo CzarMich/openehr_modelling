@@ -1,0 +1,16 @@
+<template xmlns="openEHR/v1/Template">
+  <id>00c43763-8294-4de8-b96f-c31bf4536d13</id>
+  <name>Medication use and administration</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Medication use and administration</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="ACTION" archetype_id="openEHR-EHR-ACTION.medication.v1" path="/content" />
+    <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.medication_statement.v0" path="/content" />
+  </definition>
+</template>
