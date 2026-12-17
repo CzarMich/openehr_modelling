@@ -1,0 +1,15 @@
+<template xmlns="openEHR/v1/Template">
+  <id>1be1a6a7-0baf-43c9-a205-f37ec9355ff4</id>
+  <name>Investigation requests</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Investigation requests</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="INSTRUCTION" archetype_id="openEHR-EHR-INSTRUCTION.service_request.v1" path="/content" />
+  </definition>
+</template>
