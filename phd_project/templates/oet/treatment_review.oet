@@ -1,0 +1,16 @@
+<template xmlns="openEHR/v1/Template">
+  <id>0f2ecd7b-ba1c-47a6-8619-8d33be2bfe28</id>
+  <name>Treatment episode and response review</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Treatment episode and response review</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.medication_summary.v1" path="/content" />
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.clinical_synopsis.v1" path="/content" />
+  </definition>
+</template>
