@@ -1,0 +1,15 @@
+<template xmlns="openEHR/v1/Template">
+  <id>2da00cab-00b1-480c-b1af-09d199339bf9</id>
+  <name>Investigation results</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Investigation results</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.laboratory_test_result.v1" path="/content" />
+  </definition>
+</template>

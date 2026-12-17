@@ -1,0 +1,84 @@
+{
+  "archetypes": [
+    {
+      "git_blob": {
+        "sha1": "1f8c252f6f1da01429abdc7db35898bf42e0dafe",
+        "sha256": "aeecdaff7f15795c4aa9196b189f059590a6543c40811b93167e6e46a54e6c49"
+      },
+      "identifier": "openEHR-EHR-COMPOSITION.encounter.v1",
+      "path": "archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+        "ref": "6e091312c42f612d5a1d6103d33382feae68be72",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+    },
+    {
+      "git_blob": {
+        "sha1": "029d47afbc30e33f9d0c5f5d2335f660d6593640",
+        "sha256": "825d375f96b8ad58764e4484bb11d82d133984312fb883ad05b490fc4ce5af1c"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.laboratory_test_result.v1",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.laboratory_test_result.v1.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-OBSERVATION.laboratory_test_result.v1.adl",
+        "ref": "6e091312c42f612d5a1d6103d33382feae68be72",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "faaa029fe528f0b8c2c4612bbc213afc7830cacc0d3ea10686c13a934856a413"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-OBSERVATION.laboratory_test_result.v1.adl",
+      "sha256": "faaa029fe528f0b8c2c4612bbc213afc7830cacc0d3ea10686c13a934856a413"
+    }
+  ],
+  "clinicalApproval": false,
+  "compilation": {
+    "archetypeDesignerImport": "NOT_EXECUTED",
+    "checks": {
+      "adl14_parse": "PASS",
+      "clinical_review": "NOT_EXECUTED",
+      "declared_language_release_qualification": "NOT_EXECUTED",
+      "external_terminology": "NOT_EXECUTED",
+      "full_aom_semantics": "NOT_EXECUTED",
+      "multilingual_terms": "OPEN_FINDINGS",
+      "oet_application": "PASS",
+      "opt14_xml_schema": "PASS",
+      "rm_structure_profile": "PASS",
+      "web_template_generation": "PASS"
+    },
+    "limitations": [
+      "Explicit legacy compatibility profile; not complete AOM conformance.",
+      "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
+    ],
+    "oetSchema": {
+      "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a",
+      "source": "openEHR/specifications-ITS-XML",
+      "status": "PASS"
+    },
+    "outputSha256": "f497432616908039b8bba0f473947c7b7a9cc63e1db7a0a9e5d4f04af83d87b0",
+    "profile": "OET14_COMPILATION_RM_STRUCTURE"
+  },
+  "generated": [
+    {
+      "kind": "opt",
+      "path": "templates/opt/investigation_results.opt",
+      "sha256": "f497432616908039b8bba0f473947c7b7a9cc63e1db7a0a9e5d4f04af83d87b0"
+    },
+    {
+      "kind": "web_template",
+      "path": "data/json/web-templates/investigation_results.webtemplate.json",
+      "sha256": "f12c82eee07cc155a1489b6acc3f898efe1c7dd21f70cd9a86891e06380c0db5"
+    }
+  ],
+  "schema": "openehr-template-package/2",
+  "status": "DRAFT",
+  "template": {
+    "path": "templates/oet/investigation_results.oet",
+    "sha256": "f7621461bd23872de3e8346d4643a52293f3d1875647cad85bb85ecab1de78a7"
+  },
+  "versioning": "git-history-stable-paths"
+}
