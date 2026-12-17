@@ -1,0 +1,81 @@
+{
+  "archetypes": [
+    {
+      "git_blob": {
+        "sha1": "1f8c252f6f1da01429abdc7db35898bf42e0dafe",
+        "sha256": "aeecdaff7f15795c4aa9196b189f059590a6543c40811b93167e6e46a54e6c49"
+      },
+      "identifier": "openEHR-EHR-COMPOSITION.encounter.v1",
+      "path": "archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+        "ref": "9442823a7f602b5ef51f5800730e016bb3e458c7",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+    },
+    {
+      "git_blob": {
+        "sha1": "9be24dfabca224d8f7dce221a87e05cf88dba4f5",
+        "sha256": "5d16ce18a264f4e6cb1317c9d5959a2011c8612b5a76bbe922e6bfafcd1ef23c"
+      },
+      "identifier": "openEHR-EHR-INSTRUCTION.medication_order.v3",
+      "path": "archetypes/openEHR-EHR-INSTRUCTION.medication_order.v3.adl",
+      "provenance": {
+        "requested_identifier": "openEHR-EHR-INSTRUCTION.medication_order.v3",
+        "sha256": "39c2b7bb2382959c318fb56abe17260fa500c421a33dba33810e41fdc20c8bdb",
+        "source": "configured-ckm"
+      },
+      "sha256": "39c2b7bb2382959c318fb56abe17260fa500c421a33dba33810e41fdc20c8bdb"
+    }
+  ],
+  "clinicalApproval": false,
+  "compilation": {
+    "archetypeDesignerImport": "NOT_EXECUTED",
+    "checks": {
+      "adl14_parse": "PASS",
+      "clinical_review": "NOT_EXECUTED",
+      "declared_language_release_qualification": "NOT_EXECUTED",
+      "external_terminology": "NOT_EXECUTED",
+      "full_aom_semantics": "NOT_EXECUTED",
+      "multilingual_terms": "OPEN_FINDINGS",
+      "oet_application": "PASS",
+      "opt14_xml_schema": "PASS",
+      "rm_structure_profile": "PASS",
+      "web_template_generation": "PASS"
+    },
+    "limitations": [
+      "Explicit legacy compatibility profile; not complete AOM conformance.",
+      "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
+    ],
+    "oetSchema": {
+      "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a",
+      "source": "openEHR/specifications-ITS-XML",
+      "status": "PASS"
+    },
+    "outputSha256": "5e3716815894ca1dd2409ce34c2b22f631ad3bb1d5b11ced693885772c2f00b1",
+    "profile": "OET14_COMPILATION_RM_STRUCTURE"
+  },
+  "generated": [
+    {
+      "kind": "opt",
+      "path": "templates/opt/medication_prescription.opt",
+      "sha256": "5e3716815894ca1dd2409ce34c2b22f631ad3bb1d5b11ced693885772c2f00b1"
+    },
+    {
+      "kind": "web_template",
+      "path": "data/json/web-templates/medication_prescription.webtemplate.json",
+      "sha256": "cb59f8499a0e5203bd7dde0869017cb0484d9b625c335630d4522f4eee08686e"
+    }
+  ],
+  "schema": "openehr-template-package/2",
+  "status": "DRAFT",
+  "template": {
+    "path": "templates/oet/medication_prescription.oet",
+    "sha256": "cc765c46591a787fdbd819f27641907eaace1c9b451c0a34f6c13b598e7e6e4e"
+  },
+  "versioning": "git-history-stable-paths"
+}

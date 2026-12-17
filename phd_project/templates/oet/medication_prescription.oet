@@ -1,0 +1,15 @@
+<template xmlns="openEHR/v1/Template">
+  <id>9100e9c8-9352-41fb-a445-878ec19f6701</id>
+  <name>Medication prescription</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: Medication prescription</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="INSTRUCTION" archetype_id="openEHR-EHR-INSTRUCTION.medication_order.v3" path="/content" />
+  </definition>
+</template>
