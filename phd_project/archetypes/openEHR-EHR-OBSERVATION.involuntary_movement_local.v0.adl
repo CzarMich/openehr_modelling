@@ -1,4 +1,4 @@
-archetype (adl_version=1.4; uid=3faca95b-2ccb-4d30-8120-da561815a538; rm_release=1.0.2)
+archetype (adl_version=1.4; uid=a41f8743-261e-4181-8ce0-bf688b3a1111)
     openEHR-EHR-OBSERVATION.involuntary_movement_local.v0
 concept
     [at0000]
@@ -7,39 +7,45 @@ language
 description
     original_author = <["name"] = <"Modivara modelling agent">>
     lifecycle_state = <"unmanaged">
-    details = <["en"] = <language = <[ISO_639-1::en]> purpose = <"Private original documentation of abnormal involuntary movements; not AIMS."> misuse = <"Original modelling proposal. Not a verified implementation of any named clinical instrument or a clinically validated assessment.">>>
-    other_details = <["modivara_original_draft"] = <"{\"origin\":\"agent-authored-original-local-draft\",\"edition\":\"1 (local draft)\",\"reuseEvidence\":\"Bounded CKM search found no suitable dedicated published PANSS/AIMS archetype; generic symptom and severity clusters do not implement these independent assessment concepts.\",\"sources\":[{\"reference\":\"Schizophrenia_Scenario_Bank_v0.2.docx T0062:R0006\",\"status\":\"verified\"},{\"reference\":\"Original local clinical proposal\",\"status\":\"agent-proposal\"}],\"assumptions\":[\"Narrative free-text fields avoid unverified item names, ranges and scores.\"],\"openFindings\":[\"Official instrument edition, authorised item definitions, scoring and equivalence unverified.\"],\"publishedInCkm\":false,\"standardInstrumentEquivalence\":\"NOT_ESTABLISHED\",\"clinicalApproval\":false}">>
+    details = <["en"] = <language = <[ISO_639-1::en]> purpose = <"Record named reported movement assessment item results in sequence, including zero, without calculating a total or asserting causality."> misuse = <"Original modelling proposal. Not a verified implementation of any named clinical instrument or a clinically validated assessment.">>>
+    other_details = <["modivara_original_draft"] = <"{\"origin\":\"agent-authored-original-local-draft\",\"rmRelease\":\"1.0.2\",\"intendedRepresentation\":\"quantitative\",\"captureRequirements\":[{\"id\":\"item_order\",\"description\":\"Position of reported item, without assuming official item labels\",\"path\":\"/data[at0001]/events[at0002]/data[at0003]/items[at0005]/items[at0006]/value\",\"rmTypes\":[\"DV_COUNT\"]},{\"id\":\"item_score\",\"description\":\"Reported numeric item score including zero\",\"path\":\"/data[at0001]/events[at0002]/data[at0003]/items[at0005]/items[at0007]/value\",\"rmTypes\":[\"DV_COUNT\"]}],\"edition\":\"1 (local draft)\",\"reuseEvidence\":\"Retained bounded CKM search found no dedicated suitable archetype; revise original local concept.\",\"sources\":[{\"reference\":\"Schizophrenia_Scenario_Bank_v0.2.docx P0020 P0056 P0743 P0754 T0062:R0006\",\"status\":\"verified\"}],\"assumptions\":[\"Event time represents assessment timing; no numeric ranges or scoring formula asserted.\",\"Instrument name is a reported name, not equivalence to a verified edition.\"],\"openFindings\":[\"Official PANSS/AIMS editions, definitions, scoring and interpretation unverified.\",\"Clinical and terminology binding review pending.\"],\"publishedInCkm\":false,\"standardInstrumentEquivalence\":\"NOT_ESTABLISHED\",\"clinicalApproval\":false}">>
 definition
     OBSERVATION[at0000] matches {
-  data matches {
-    HISTORY[at0001] matches {
-      events cardinality matches {1..*; unordered} matches {
-        EVENT[at0002] occurrences matches {0..*} matches {
-          data matches {
-            ITEM_TREE[at0003] matches {
-              items cardinality matches {0..*; unordered} matches {
-                ELEMENT[at0004] occurrences matches {0..*} matches {
-                  value matches {DV_TEXT}
-                }
-                ELEMENT[at0005] occurrences matches {0..1} matches {
-                  value matches {DV_TEXT}
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+ data matches { HISTORY[at0001] matches {
+ events cardinality matches {1..*; unordered} matches {
+ POINT_EVENT[at0002] occurrences matches {0..*} matches {
+ data matches { ITEM_TREE[at0003] matches {
+ items cardinality matches {1..*; unordered} matches {
+ ELEMENT[at0004] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ CLUSTER[at0005] occurrences matches {1..*} matches {
+ items cardinality matches {2..*; unordered} matches {
+ ELEMENT[at0006] occurrences matches {1..1} matches { value matches {DV_COUNT} }
+ ELEMENT[at0007] occurrences matches {1..1} matches { value matches {DV_COUNT} }
+ ELEMENT[at0012] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ } }
+ ELEMENT[at0008] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ } } } } } } }
+ protocol matches { ITEM_TREE[at0009] matches {
+ items cardinality matches {0..*; unordered} matches {
+ ELEMENT[at0010] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ ELEMENT[at0011] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ } } }
 }
 ontology
     term_definitions = <
         ["en"] = <items = <
-            ["at0000"] = <text = <"Original abnormal involuntary movement assessment"> description = <"Unapproved local movement assessment, not the official AIMS instrument.">>
-            ["at0001"] = <text = <"History"> description = <"Time series of assessments.">>
-            ["at0002"] = <text = <"Assessment event"> description = <"One assessment occasion.">>
-            ["at0003"] = <text = <"Assessment data"> description = <"Movement observations and context.">>
-            ["at0004"] = <text = <"Movement description"> description = <"Narrative description of observed involuntary movement, without official item or score.">>
-            ["at0005"] = <text = <"Observation context"> description = <"Context of observation, including source if known.">>
+            ["at0000"] = <text = <"Reported movement assessment"> description = <"Reported movement assessment">>
+            ["at0001"] = <text = <"Assessment history"> description = <"Assessment history">>
+            ["at0002"] = <text = <"Assessment event"> description = <"Assessment event">>
+            ["at0003"] = <text = <"Reported results"> description = <"Reported results">>
+            ["at0004"] = <text = <"Reported instrument name"> description = <"Reported instrument name">>
+            ["at0005"] = <text = <"Ordered item result"> description = <"Ordered item result">>
+            ["at0006"] = <text = <"Item sequence number"> description = <"Item sequence number">>
+            ["at0007"] = <text = <"Reported item score"> description = <"Reported item score">>
+            ["at0008"] = <text = <"Observation context"> description = <"Observation context">>
+            ["at0009"] = <text = <"Assessment provenance"> description = <"Assessment provenance">>
+            ["at0010"] = <text = <"Source reference"> description = <"Source reference">>
+            ["at0011"] = <text = <"Instrument edition if known"> description = <"Instrument edition if known">>
+            ["at0012"] = <text = <"Source item identifier if known"> description = <"Source item identifier if known">>
         >>
     >

@@ -10,7 +10,7 @@
       "provenance": {
         "kind": "personal_repository",
         "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
-        "ref": "2f633ff0685f0b3ae108470bc9ca9cc93a5d5210",
+        "ref": "be945a788659fbd2433ba1cf02d8d32f6a95eaba",
         "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
         "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
       },
@@ -19,33 +19,35 @@
     },
     {
       "git_blob": {
-        "sha1": "a7d2a05665f945e4578cbf818ef96ff152799d72",
-        "sha256": "423857c3553236fadcaf59edd4beb077b0a52e6b3609a9cad8ceffe12ddc8110"
+        "sha1": "ef5ebd57c64eb5828c91b0e631033b55b02ce7c4",
+        "sha256": "3b4d2550e5693e27ae91c74fadc49a2ea01a2f14d7e6551c43272916c9c70359"
       },
       "identifier": "openEHR-EHR-OBSERVATION.involuntary_movement_local.v0",
       "path": "archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
       "provenance": {
         "clinicalApproval": false,
-        "draftId": "8098c8df-5365-4982-bd5c-91e7768a1a27",
+        "draftId": "7a03d3ad-a878-4f73-bad8-de326fe6efbb",
         "kind": "original_local_draft",
-        "sha256": "6508fcab69bd874a88a1cf794f6ab73db5bca37d7bfdafeb7e418c1654360d04"
+        "sha256": "b94adb9de94f2ed6ddf9b4f8d84b106acea15b1e7b72d584da328f115e462dfb"
       },
-      "sha256": "6508fcab69bd874a88a1cf794f6ab73db5bca37d7bfdafeb7e418c1654360d04"
+      "repository_path": "phd_project/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
+      "sha256": "b94adb9de94f2ed6ddf9b4f8d84b106acea15b1e7b72d584da328f115e462dfb"
     },
     {
       "git_blob": {
-        "sha1": "20038c7d859ba84da457516181d4c87bc0481831",
-        "sha256": "0c4c146e5b00a96c4666106a8627e6b450b5089a5cab57bc2a53bc5500218284"
+        "sha1": "23076d4736a97e16175ea67050b12c7fc8d7b90c",
+        "sha256": "e9c607ff76e31e4c6ef02f2181eb7a980dee0eb58fd506a5393e11890ee209fc"
       },
       "identifier": "openEHR-EHR-OBSERVATION.symptom_severity_local.v0",
       "path": "archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
       "provenance": {
         "clinicalApproval": false,
-        "draftId": "57ab1aa9-fa6b-4c56-9e47-4b2141a14c1f",
+        "draftId": "7b310b73-6447-4602-86d0-71b3d569fca1",
         "kind": "original_local_draft",
-        "sha256": "a6afcf986c036555143b1319dfc9611c5db51db7cf3500530f86174e50e2b9c7"
+        "sha256": "2dc2e1e736c07cf2815c8be413eea1355f0f8fce781d0e5e22908bcc73be6fdc"
       },
-      "sha256": "a6afcf986c036555143b1319dfc9611c5db51db7cf3500530f86174e50e2b9c7"
+      "repository_path": "phd_project/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
+      "sha256": "2dc2e1e736c07cf2815c8be413eea1355f0f8fce781d0e5e22908bcc73be6fdc"
     }
   ],
   "clinicalApproval": false,
@@ -72,26 +74,26 @@
       "source": "openEHR/specifications-ITS-XML",
       "status": "PASS"
     },
-    "outputSha256": "289cbbd3e003971bab1d92f2eac9ee7610876c721ca98d40e2230ea6a37d1b71",
+    "outputSha256": "78fdf01017805c389e375a93a55cae27941d05cb21f828c7b8e86b89176ef365",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/structured_scales.opt",
-      "sha256": "289cbbd3e003971bab1d92f2eac9ee7610876c721ca98d40e2230ea6a37d1b71"
+      "sha256": "78fdf01017805c389e375a93a55cae27941d05cb21f828c7b8e86b89176ef365"
     },
     {
       "kind": "web_template",
       "path": "data/json/web-templates/structured_scales.webtemplate.json",
-      "sha256": "50236f2a3b0c69b76dc6883724b56bd6b7376759e0c8d118d2978a519a860c10"
+      "sha256": "609930a787f715b972c0ab1c55124a13aa3939cc9b957370f6ea3be079c159a9"
     }
   ],
   "schema": "openehr-template-package/2",
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/structured_scales.oet",
-    "sha256": "96fdd8a793e7e4b49b89028a2eb997ca02c485332b9daa946ce4a7b6e323ccaf"
+    "sha256": "de0116a43be2400feb3f135edba8830e742efba5fba44dc29314891da27e41c5"
   },
   "versioning": "git-history-stable-paths",
   "authoring": {

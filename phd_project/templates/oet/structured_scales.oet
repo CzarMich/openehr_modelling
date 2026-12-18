@@ -1,5 +1,5 @@
 <template xmlns="openEHR/v1/Template">
-  <id>05e56987-7f88-41c4-a278-86dd07317aa2</id>
+  <id>330e909c-ecdc-4504-918a-2ff522f1fa95</id>
   <name>PANSS and AIMS assessment</name>
   <description>
     <lifecycle_state>Initial</lifecycle_state>
