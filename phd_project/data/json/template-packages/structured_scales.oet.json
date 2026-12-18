@@ -10,7 +10,7 @@
       "provenance": {
         "kind": "personal_repository",
         "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
-        "ref": "be945a788659fbd2433ba1cf02d8d32f6a95eaba",
+        "ref": "e27a1fb4729d44b9b5c016a466d2980a26ee4c4d",
         "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
         "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
       },
@@ -19,35 +19,35 @@
     },
     {
       "git_blob": {
-        "sha1": "ef5ebd57c64eb5828c91b0e631033b55b02ce7c4",
-        "sha256": "3b4d2550e5693e27ae91c74fadc49a2ea01a2f14d7e6551c43272916c9c70359"
+        "sha1": "45f357c3042de2994551c082c1e366a5bddc9f44",
+        "sha256": "1fe6ca073bfdb61c34a921e65386ce1962b08f18b5bcc8c37752de58020b279c"
       },
       "identifier": "openEHR-EHR-OBSERVATION.involuntary_movement_local.v0",
       "path": "archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
       "provenance": {
         "clinicalApproval": false,
-        "draftId": "7a03d3ad-a878-4f73-bad8-de326fe6efbb",
+        "draftId": "92b53790-ed5b-4db3-a4c2-689b14959331",
         "kind": "original_local_draft",
-        "sha256": "b94adb9de94f2ed6ddf9b4f8d84b106acea15b1e7b72d584da328f115e462dfb"
+        "sha256": "b077b27e1562a38437e61fc9aaee59a4d9ea0d619e505c203fcbd411a5b0ff74"
       },
       "repository_path": "phd_project/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
-      "sha256": "b94adb9de94f2ed6ddf9b4f8d84b106acea15b1e7b72d584da328f115e462dfb"
+      "sha256": "b077b27e1562a38437e61fc9aaee59a4d9ea0d619e505c203fcbd411a5b0ff74"
     },
     {
       "git_blob": {
-        "sha1": "23076d4736a97e16175ea67050b12c7fc8d7b90c",
-        "sha256": "e9c607ff76e31e4c6ef02f2181eb7a980dee0eb58fd506a5393e11890ee209fc"
+        "sha1": "421f2adbd455aaa20c04b11a37993b22b2f754ab",
+        "sha256": "487e37ecd07e7ea08e8d420567eab52f519c42886deae7c9886c1d34bcf1b046"
       },
       "identifier": "openEHR-EHR-OBSERVATION.symptom_severity_local.v0",
       "path": "archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
       "provenance": {
         "clinicalApproval": false,
-        "draftId": "7b310b73-6447-4602-86d0-71b3d569fca1",
+        "draftId": "0b7c858f-346e-4325-a4bc-b8942082b926",
         "kind": "original_local_draft",
-        "sha256": "2dc2e1e736c07cf2815c8be413eea1355f0f8fce781d0e5e22908bcc73be6fdc"
+        "sha256": "b14921df66316dc2290b39b4defe7f16eaa3f00864214375b1acb1b119d11cd0"
       },
       "repository_path": "phd_project/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
-      "sha256": "2dc2e1e736c07cf2815c8be413eea1355f0f8fce781d0e5e22908bcc73be6fdc"
+      "sha256": "b14921df66316dc2290b39b4defe7f16eaa3f00864214375b1acb1b119d11cd0"
     }
   ],
   "clinicalApproval": false,
@@ -74,14 +74,14 @@
       "source": "openEHR/specifications-ITS-XML",
       "status": "PASS"
     },
-    "outputSha256": "78fdf01017805c389e375a93a55cae27941d05cb21f828c7b8e86b89176ef365",
+    "outputSha256": "245c91b872ed77f183fa794593adec372c7ae28da7a1c2ca58e8790e366426aa",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/structured_scales.opt",
-      "sha256": "78fdf01017805c389e375a93a55cae27941d05cb21f828c7b8e86b89176ef365"
+      "sha256": "245c91b872ed77f183fa794593adec372c7ae28da7a1c2ca58e8790e366426aa"
     },
     {
       "kind": "web_template",
@@ -93,7 +93,7 @@
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/structured_scales.oet",
-    "sha256": "de0116a43be2400feb3f135edba8830e742efba5fba44dc29314891da27e41c5"
+    "sha256": "a9cd90f6833f23170f3cd666f108e547866dad734e79511f952c5602f1ff5676"
   },
   "versioning": "git-history-stable-paths",
   "authoring": {

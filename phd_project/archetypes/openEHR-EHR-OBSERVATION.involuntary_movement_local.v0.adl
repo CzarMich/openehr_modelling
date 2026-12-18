@@ -1,4 +1,4 @@
-archetype (adl_version=1.4; uid=a41f8743-261e-4181-8ce0-bf688b3a1111)
+archetype (adl_version=1.4; uid=7239166d-a527-456b-949c-576d734fe44c)
     openEHR-EHR-OBSERVATION.involuntary_movement_local.v0
 concept
     [at0000]
@@ -16,19 +16,19 @@ definition
  POINT_EVENT[at0002] occurrences matches {0..*} matches {
  data matches { ITEM_TREE[at0003] matches {
  items cardinality matches {1..*; unordered} matches {
- ELEMENT[at0004] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ ELEMENT[at0004] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
  CLUSTER[at0005] occurrences matches {1..*} matches {
  items cardinality matches {2..*; unordered} matches {
- ELEMENT[at0006] occurrences matches {1..1} matches { value matches {DV_COUNT} }
- ELEMENT[at0007] occurrences matches {1..1} matches { value matches {DV_COUNT} }
- ELEMENT[at0012] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ ELEMENT[at0006] occurrences matches {1..1} matches { value matches { DV_COUNT matches {*} } }
+ ELEMENT[at0007] occurrences matches {1..1} matches { value matches { DV_COUNT matches {*} } }
+ ELEMENT[at0012] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
  } }
- ELEMENT[at0008] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ ELEMENT[at0008] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
  } } } } } } }
  protocol matches { ITEM_TREE[at0009] matches {
  items cardinality matches {0..*; unordered} matches {
- ELEMENT[at0010] occurrences matches {0..1} matches { value matches {DV_TEXT} }
- ELEMENT[at0011] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ ELEMENT[at0010] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
+ ELEMENT[at0011] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
  } } }
 }
 ontology

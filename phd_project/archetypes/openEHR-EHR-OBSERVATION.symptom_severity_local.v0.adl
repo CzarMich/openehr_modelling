@@ -1,4 +1,4 @@
-archetype (adl_version=1.4; uid=a0b42c44-a19f-491f-ba68-4cf92edf87e9)
+archetype (adl_version=1.4; uid=5fb74a26-63ba-444d-a0b9-f2c2c8a07f50)
     openEHR-EHR-OBSERVATION.symptom_severity_local.v0
 concept
     [at0000]
@@ -16,14 +16,14 @@ definition
  POINT_EVENT[at0002] occurrences matches {0..*} matches {
  data matches { ITEM_TREE[at0003] matches {
  items cardinality matches {1..*; unordered} matches {
- ELEMENT[at0004] occurrences matches {0..1} matches { value matches {DV_TEXT} }
- ELEMENT[at0005] occurrences matches {0..1} matches { value matches {DV_COUNT} }
- ELEMENT[at0008] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ ELEMENT[at0004] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
+ ELEMENT[at0005] occurrences matches {0..1} matches { value matches { DV_COUNT matches {*} } }
+ ELEMENT[at0008] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
  } } } } } } }
  protocol matches { ITEM_TREE[at0009] matches {
  items cardinality matches {0..*; unordered} matches {
- ELEMENT[at0010] occurrences matches {0..1} matches { value matches {DV_TEXT} }
- ELEMENT[at0011] occurrences matches {0..1} matches { value matches {DV_TEXT} }
+ ELEMENT[at0010] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
+ ELEMENT[at0011] occurrences matches {0..1} matches { value matches { DV_TEXT matches {*} } }
  } } }
 }
 ontology
