@@ -1,0 +1,125 @@
+{
+  "archetypes": [
+    {
+      "git_blob": {
+        "sha1": "1f8c252f6f1da01429abdc7db35898bf42e0dafe",
+        "sha256": "aeecdaff7f15795c4aa9196b189f059590a6543c40811b93167e6e46a54e6c49"
+      },
+      "identifier": "openEHR-EHR-COMPOSITION.encounter.v1",
+      "path": "archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+        "ref": "2f633ff0685f0b3ae108470bc9ca9cc93a5d5210",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+      },
+      "repository_path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
+      "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
+    },
+    {
+      "git_blob": {
+        "sha1": "a7d2a05665f945e4578cbf818ef96ff152799d72",
+        "sha256": "423857c3553236fadcaf59edd4beb077b0a52e6b3609a9cad8ceffe12ddc8110"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.involuntary_movement_local.v0",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
+      "provenance": {
+        "clinicalApproval": false,
+        "draftId": "8098c8df-5365-4982-bd5c-91e7768a1a27",
+        "kind": "original_local_draft",
+        "sha256": "6508fcab69bd874a88a1cf794f6ab73db5bca37d7bfdafeb7e418c1654360d04"
+      },
+      "sha256": "6508fcab69bd874a88a1cf794f6ab73db5bca37d7bfdafeb7e418c1654360d04"
+    },
+    {
+      "git_blob": {
+        "sha1": "20038c7d859ba84da457516181d4c87bc0481831",
+        "sha256": "0c4c146e5b00a96c4666106a8627e6b450b5089a5cab57bc2a53bc5500218284"
+      },
+      "identifier": "openEHR-EHR-OBSERVATION.symptom_severity_local.v0",
+      "path": "archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
+      "provenance": {
+        "clinicalApproval": false,
+        "draftId": "57ab1aa9-fa6b-4c56-9e47-4b2141a14c1f",
+        "kind": "original_local_draft",
+        "sha256": "a6afcf986c036555143b1319dfc9611c5db51db7cf3500530f86174e50e2b9c7"
+      },
+      "sha256": "a6afcf986c036555143b1319dfc9611c5db51db7cf3500530f86174e50e2b9c7"
+    }
+  ],
+  "clinicalApproval": false,
+  "compilation": {
+    "archetypeDesignerImport": "NOT_EXECUTED",
+    "checks": {
+      "adl14_parse": "PASS",
+      "clinical_review": "NOT_EXECUTED",
+      "declared_language_release_qualification": "NOT_EXECUTED",
+      "external_terminology": "NOT_EXECUTED",
+      "full_aom_semantics": "NOT_EXECUTED",
+      "multilingual_terms": "OPEN_FINDINGS",
+      "oet_application": "PASS",
+      "opt14_xml_schema": "PASS",
+      "rm_structure_profile": "PASS",
+      "web_template_generation": "PASS"
+    },
+    "limitations": [
+      "Explicit legacy compatibility profile; not complete AOM conformance.",
+      "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
+    ],
+    "oetSchema": {
+      "revision": "2ecff13aa3b62fd9f47758d47b6293ddf45ea65a",
+      "source": "openEHR/specifications-ITS-XML",
+      "status": "PASS"
+    },
+    "outputSha256": "289cbbd3e003971bab1d92f2eac9ee7610876c721ca98d40e2230ea6a37d1b71",
+    "profile": "OET14_COMPILATION_RM_STRUCTURE"
+  },
+  "generated": [
+    {
+      "kind": "opt",
+      "path": "templates/opt/structured_scales.opt",
+      "sha256": "289cbbd3e003971bab1d92f2eac9ee7610876c721ca98d40e2230ea6a37d1b71"
+    },
+    {
+      "kind": "web_template",
+      "path": "data/json/web-templates/structured_scales.webtemplate.json",
+      "sha256": "50236f2a3b0c69b76dc6883724b56bd6b7376759e0c8d118d2978a519a860c10"
+    }
+  ],
+  "schema": "openehr-template-package/2",
+  "status": "DRAFT",
+  "template": {
+    "path": "templates/oet/structured_scales.oet",
+    "sha256": "96fdd8a793e7e4b49b89028a2eb997ca02c485332b9daa946ce4a7b6e323ccaf"
+  },
+  "versioning": "git-history-stable-paths",
+  "authoring": {
+    "status": "DRAFT_WITH_OPEN_FINDINGS",
+    "complete": false,
+    "clinicalApproval": false,
+    "unresolved": [
+      {
+        "itemId": "structured-scales",
+        "code": "SOURCE_INCOMPLETE",
+        "reason": "Source T0062:R0006 names PANSS and AIMS but supplies no licensed item definitions, scoring rules or editions; CKM searches returned no dedicated PANSS/AIMS archetype. Do not invent scale items.",
+        "scope": "artifact",
+        "resolutionOptions": [
+          {
+            "label": "Verify the missing source",
+            "action": "Use available CKMs, saved models and authoritative source tools to verify the exact edition and definitions. Check instruments separately rather than assume identical licensing or definitions."
+          },
+          {
+            "label": "Continue an editable draft",
+            "action": "Model verified portions and retain a clearly marked private draft. Leave unknown items, ranges and scoring unresolved; record missing requirements and continue the other families."
+          },
+          {
+            "label": "Supply or choose the intended definition",
+            "action": "Request the specific missing edition, authorised item definitions or clinical choice only when available tools cannot resolve it. Explain exactly what is needed and how it will be used."
+          }
+        ],
+        "recommendation": "Try verified sources first, then continue a clearly marked draft and independent families while unresolved details remain open."
+      }
+    ]
+  }
+}

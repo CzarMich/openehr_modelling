@@ -1,0 +1,45 @@
+archetype (adl_version=1.4; uid=b4f51e1c-08f1-4d37-a848-981faeadcc22; rm_release=1.0.2)
+    openEHR-EHR-OBSERVATION.symptom_severity_local.v0
+concept
+    [at0000]
+language
+    original_language = <[ISO_639-1::en]>
+description
+    original_author = <["name"] = <"Modivara modelling agent">>
+    lifecycle_state = <"unmanaged">
+    details = <["en"] = <language = <[ISO_639-1::en]> purpose = <"Private original assessment of clinician-described symptom severity; not PANSS."> misuse = <"Original modelling proposal. Not a verified implementation of any named clinical instrument or a clinically validated assessment.">>>
+    other_details = <["modivara_original_draft"] = <"{\"origin\":\"agent-authored-original-local-draft\",\"edition\":\"1 (local draft)\",\"reuseEvidence\":\"Bounded CKM search found no suitable dedicated published PANSS/AIMS archetype; generic symptom and severity clusters do not implement these independent assessment concepts.\",\"sources\":[{\"reference\":\"Schizophrenia_Scenario_Bank_v0.2.docx T0062:R0006\",\"status\":\"verified\"},{\"reference\":\"Original local clinical proposal\",\"status\":\"agent-proposal\"}],\"assumptions\":[\"Narrative free-text fields avoid unverified item names, ranges and scores.\"],\"openFindings\":[\"Official instrument edition, authorised item definitions, scoring and equivalence unverified.\"],\"publishedInCkm\":false,\"standardInstrumentEquivalence\":\"NOT_ESTABLISHED\",\"clinicalApproval\":false}">>
+definition
+    OBSERVATION[at0000] matches {
+  data matches {
+    HISTORY[at0001] matches {
+      events cardinality matches {1..*; unordered} matches {
+        EVENT[at0002] occurrences matches {0..*} matches {
+          data matches {
+            ITEM_TREE[at0003] matches {
+              items cardinality matches {0..*; unordered} matches {
+                ELEMENT[at0004] occurrences matches {0..*} matches {
+                  value matches {DV_TEXT}
+                }
+                ELEMENT[at0005] occurrences matches {0..1} matches {
+                  value matches {DV_TEXT}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+ontology
+    term_definitions = <
+        ["en"] = <items = <
+            ["at0000"] = <text = <"Original symptom severity assessment"> description = <"Unapproved local assessment, not an official scale.">>
+            ["at0001"] = <text = <"History"> description = <"Time series of assessments.">>
+            ["at0002"] = <text = <"Assessment event"> description = <"One assessment occasion.">>
+            ["at0003"] = <text = <"Assessment data"> description = <"Symptoms and contextual observations.">>
+            ["at0004"] = <text = <"Symptom severity description"> description = <"Narrative symptom and severity description; no prescribed official item or numeric range.">>
+            ["at0005"] = <text = <"Evidence source"> description = <"Source of observed or reported information.">>
+        >>
+    >

@@ -1,0 +1,16 @@
+<template xmlns="openEHR/v1/Template">
+  <id>05e56987-7f88-41c4-a278-86dd07317aa2</id>
+  <name>PANSS and AIMS assessment</name>
+  <description>
+    <lifecycle_state>Initial</lifecycle_state>
+    <details>
+      <purpose>Draft model: PANSS and AIMS assessment</purpose>
+      <use></use>
+      <misuse></misuse>
+    </details>
+  </description>
+  <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
+    <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.symptom_severity_local.v0" path="/content" />
+    <Content xsi:type="OBSERVATION" archetype_id="openEHR-EHR-OBSERVATION.involuntary_movement_local.v0" path="/content" />
+  </definition>
+</template>
