@@ -30,7 +30,7 @@
         "kind": "original_local_draft",
         "sha256": "b077b27e1562a38437e61fc9aaee59a4d9ea0d619e505c203fcbd411a5b0ff74"
       },
-      "repository_path": "phd_project/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
+      "repository_path": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
       "sha256": "b077b27e1562a38437e61fc9aaee59a4d9ea0d619e505c203fcbd411a5b0ff74"
     },
     {
@@ -46,7 +46,7 @@
         "kind": "original_local_draft",
         "sha256": "b14921df66316dc2290b39b4defe7f16eaa3f00864214375b1acb1b119d11cd0"
       },
-      "repository_path": "phd_project/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
+      "repository_path": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
       "sha256": "b14921df66316dc2290b39b4defe7f16eaa3f00864214375b1acb1b119d11cd0"
     }
   ],
@@ -123,5 +123,20 @@
         "recommendation": "Try verified sources first, then continue a clearly marked draft and independent families while unresolved details remain open."
       }
     ]
+  },
+  "repositoryLayout": {
+    "revisionUuid": "fea939d0-2673-4b7b-a5e2-aed4ebca023a",
+    "normalizations": [
+      {
+        "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
+        "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl"
+      },
+      {
+        "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
+        "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl"
+      }
+    ],
+    "clinicalSourceBytesChanged": false,
+    "historicalProvenancePreserved": true
   }
 }

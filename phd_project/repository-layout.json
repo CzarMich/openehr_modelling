@@ -1,7 +1,7 @@
 {
   "kind": "path-only-reorganisation",
   "originalCommit": "1385f65e7308821a96326d40e1a86e4cb7783257",
-  "artifactBytesChanged": false,
+  "artifactBytesChanged": true,
   "moves": [
     {
       "from": "phd_project/archetypes/openEHR-EHR-INSTRUCTION.service_request.v1.adl",
@@ -277,6 +277,19 @@
       "from": "phd_project/data/json/web-templates/medication_use.webtemplate.json",
       "to": "phd_project/openehr/data/json/web-templates/medication_use.webtemplate.json",
       "sha256": "97d6012ff5783426f51c63731b2f7da278f109e1123cafffcabf828f09aaad20"
+    }
+  ],
+  "clinicalSourceBytesChanged": false,
+  "descriptorNormalizations": [
+    {
+      "path": "phd_project/openehr/data/json/template-packages/structured_scales.oet.json",
+      "sha256": "1b2f5d2562ddb4b3956f5721c4ee11488005554de752bf765de10b267ed15c11",
+      "reason": "Update live repository_path pointers only; pinned provenance paths and hashes remain historical."
+    },
+    {
+      "path": "phd_project/openehr/data/json/template-packages/adherence.oet.json",
+      "sha256": "954bdebc1d9491f84ac3fafb8c0edf6ac3c63c8d9f86e5146e4c3665ebd4c5c6",
+      "reason": "Update live repository_path pointers only; pinned provenance paths and hashes remain historical."
     }
   ]
 }

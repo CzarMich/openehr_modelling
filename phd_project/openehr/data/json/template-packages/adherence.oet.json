@@ -48,7 +48,7 @@
         "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
         "sha256": "7c0dc91ce8fde4fe7be4766e69afba978928ca80f3e86e23027ef8f04b1f66d1"
       },
-      "repository_path": "phd_project/archetypes/openEHR-EHR-OBSERVATION.medication_statement.v0.adl",
+      "repository_path": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.medication_statement.v0.adl",
       "sha256": "7c0dc91ce8fde4fe7be4766e69afba978928ca80f3e86e23027ef8f04b1f66d1"
     }
   ],
@@ -97,5 +97,16 @@
     "path": "templates/oet/adherence.oet",
     "sha256": "f0a8095e1c9778e6edaaa2a530b38c30910ff4285b28e2554630e70253db9400"
   },
-  "versioning": "git-history-stable-paths"
+  "versioning": "git-history-stable-paths",
+  "repositoryLayout": {
+    "revisionUuid": "4ad9ef56-d05e-456f-afaa-211de195ec29",
+    "normalizations": [
+      {
+        "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.medication_statement.v0.adl",
+        "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.medication_statement.v0.adl"
+      }
+    ],
+    "clinicalSourceBytesChanged": false,
+    "historicalProvenancePreserved": true
+  }
 }
