@@ -1,0 +1,295 @@
+{
+  "kind": "path-only-reorganisation",
+  "originalCommit": "1385f65e7308821a96326d40e1a86e4cb7783257",
+  "artifactBytesChanged": true,
+  "moves": [
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-INSTRUCTION.service_request.v1.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-INSTRUCTION.service_request.v1.adl",
+      "sha256": "b2bcd897c5d5b4e3901e2966b37d84e354e3bafb0bcfc314db85e8020888c3c5"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-EVALUATION.goal.v1.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-EVALUATION.goal.v1.adl",
+      "sha256": "8233eb9f551696da8c552bb8655c61810f9c418f650849048bea9d68588c944f"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.height.v2.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.height.v2.adl",
+      "sha256": "49d5ad66c3d78b99c3ae4442f772e7b35b4b59cfc99395d12374cddc140a1dc6"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.adverse_reaction_monitoring.v1.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.adverse_reaction_monitoring.v1.adl",
+      "sha256": "7ae60717159128c6ff67eeff0b94dcc9e6674eb70c6e448cfed5eb87102cbaf8"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.body_mass_index.v2.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.body_mass_index.v2.adl",
+      "sha256": "593bf3331e27bfc351942fdf1a34c4b2838abea0947a7dadf75613791fe2eb94"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.medication_statement.v0.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.medication_statement.v0.adl",
+      "sha256": "7c0dc91ce8fde4fe7be4766e69afba978928ca80f3e86e23027ef8f04b1f66d1"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.pulse.v2.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.pulse.v2.adl",
+      "sha256": "5c1da0873c11f666894a88e22d3c107d4eacce55d3889b53ed14c882e0d86aad"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.symptom_severity_local.v0.adl",
+      "sha256": "b14921df66316dc2290b39b4defe7f16eaa3f00864214375b1acb1b119d11cd0"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-EVALUATION.adverse_reaction_risk.v2.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-EVALUATION.adverse_reaction_risk.v2.adl",
+      "sha256": "4a0a2a5a78115db7a71e3242765c1555390d1746cc717cca3fdd928a54a7d65c"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.story.v1.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.story.v1.adl",
+      "sha256": "ed07a37c92d8f9d872f835ded6ea5202331fcc6f076b978591e698952b5c9309"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.functional_ability.v0.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.functional_ability.v0.adl",
+      "sha256": "391c9ea24d16533ed810914811ff262a56c07f43aa108bf8f9bd5ccb40f4cc1c"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.respiration.v2.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.respiration.v2.adl",
+      "sha256": "3d058ec7e65f6e325a71224709a607cea67e10d7ca5992be143308727c60f6cd"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-INSTRUCTION.medication_order.v3.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-INSTRUCTION.medication_order.v3.adl",
+      "sha256": "39c2b7bb2382959c318fb56abe17260fa500c421a33dba33810e41fdc20c8bdb"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.ecg_result.v1.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.ecg_result.v1.adl",
+      "sha256": "a4f1315f4e8baf7ccd613360bf1dec4605df1f1d8b71e2ea27fb7e20ef6204e1"
+    },
+    {
+      "from": "phd_project/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
+      "to": "phd_project/openehr/archetypes/openEHR-EHR-OBSERVATION.involuntary_movement_local.v0.adl",
+      "sha256": "b077b27e1562a38437e61fc9aaee59a4d9ea0d619e505c203fcbd411a5b0ff74"
+    },
+    {
+      "from": "phd_project/templates/opt/medication_use.opt",
+      "to": "phd_project/openehr/templates/opt/medication_use.opt",
+      "sha256": "c0e11ca3de222f62af6e821257364a68d7aa85e7f3891228fa11628d1c47f93f"
+    },
+    {
+      "from": "phd_project/templates/opt/investigation_request.opt",
+      "to": "phd_project/openehr/templates/opt/investigation_request.opt",
+      "sha256": "840f3472a6f085644e7b2bb2a9332206f1d7b59ce066245e7b5cf4c3e52f0d8f"
+    },
+    {
+      "from": "phd_project/templates/opt/structured_scales.opt",
+      "to": "phd_project/openehr/templates/opt/structured_scales.opt",
+      "sha256": "245c91b872ed77f183fa794593adec372c7ae28da7a1c2ca58e8790e366426aa"
+    },
+    {
+      "from": "phd_project/templates/opt/treatment_review.opt",
+      "to": "phd_project/openehr/templates/opt/treatment_review.opt",
+      "sha256": "b9a93a80b28e65ba08d222fca4d0342a468ec8e024c6ef5f374ceb2c31bbb0df"
+    },
+    {
+      "from": "phd_project/templates/opt/symptom_function.opt",
+      "to": "phd_project/openehr/templates/opt/symptom_function.opt",
+      "sha256": "99c1d690a6f7f21a4f42304beda1b5621e6c3670ee8a8e0aa744237743a35b34"
+    },
+    {
+      "from": "phd_project/templates/opt/adverse_effects.opt",
+      "to": "phd_project/openehr/templates/opt/adverse_effects.opt",
+      "sha256": "bcb2c66f3d7aea96b914698014569396c135711d2f29249af25d53ae458f6482"
+    },
+    {
+      "from": "phd_project/templates/opt/medication_prescription.opt",
+      "to": "phd_project/openehr/templates/opt/medication_prescription.opt",
+      "sha256": "5e3716815894ca1dd2409ce34c2b22f631ad3bb1d5b11ced693885772c2f00b1"
+    },
+    {
+      "from": "phd_project/templates/opt/investigation_results.opt",
+      "to": "phd_project/openehr/templates/opt/investigation_results.opt",
+      "sha256": "5a9f6fb6097227f4db327c30136d0b281711d60aa1a3d4205084948e6e6bdb32"
+    },
+    {
+      "from": "phd_project/templates/opt/shared_decision.opt",
+      "to": "phd_project/openehr/templates/opt/shared_decision.opt",
+      "sha256": "f7a1eae1fe08a61722e283404c5594f66b1500b88107d0e3d903f847a3edfe41"
+    },
+    {
+      "from": "phd_project/templates/opt/adherence.opt",
+      "to": "phd_project/openehr/templates/opt/adherence.opt",
+      "sha256": "5e2d4f1dafdbfa25a4eb20510187ce41d0dc7c5517e103fe6bd432b69c08a721"
+    },
+    {
+      "from": "phd_project/templates/oet/adherence.oet",
+      "to": "phd_project/openehr/templates/oet/adherence.oet",
+      "sha256": "f0a8095e1c9778e6edaaa2a530b38c30910ff4285b28e2554630e70253db9400"
+    },
+    {
+      "from": "phd_project/templates/oet/investigation_results.oet",
+      "to": "phd_project/openehr/templates/oet/investigation_results.oet",
+      "sha256": "edc453ad0595ef7199b946a2d8733eeb1c810c7f1d1ebb1477125ec2e44a503b"
+    },
+    {
+      "from": "phd_project/templates/oet/treatment_review.oet",
+      "to": "phd_project/openehr/templates/oet/treatment_review.oet",
+      "sha256": "4381dc2d30bfdeb288f1e089a0a46070d9c107b38c613bb906d3d77316dcf2fd"
+    },
+    {
+      "from": "phd_project/templates/oet/medication_use.oet",
+      "to": "phd_project/openehr/templates/oet/medication_use.oet",
+      "sha256": "92e8fbecf6b48ce7d0fd5d94c544485874680366b111ece65d38e8951417e8c8"
+    },
+    {
+      "from": "phd_project/templates/oet/shared_decision.oet",
+      "to": "phd_project/openehr/templates/oet/shared_decision.oet",
+      "sha256": "266b9f4b5a7a59549d68f49ccd022787152651d17fba89ba22ff55785ca958c2"
+    },
+    {
+      "from": "phd_project/templates/oet/symptom_function.oet",
+      "to": "phd_project/openehr/templates/oet/symptom_function.oet",
+      "sha256": "f32e1a4448dc6e9567f27727676e7ba4a6d4e70258f77354a44e0784207e9387"
+    },
+    {
+      "from": "phd_project/templates/oet/adverse_effects.oet",
+      "to": "phd_project/openehr/templates/oet/adverse_effects.oet",
+      "sha256": "69de7d26733563537cbcf693cf9321b149d5374e2d2c25a778bda9e78d0060f5"
+    },
+    {
+      "from": "phd_project/templates/oet/structured_scales.oet",
+      "to": "phd_project/openehr/templates/oet/structured_scales.oet",
+      "sha256": "a9cd90f6833f23170f3cd666f108e547866dad734e79511f952c5602f1ff5676"
+    },
+    {
+      "from": "phd_project/templates/oet/investigation_request.oet",
+      "to": "phd_project/openehr/templates/oet/investigation_request.oet",
+      "sha256": "8c185ff6b6fa354f44ea3b506c687a9770c36c432ed4935ae6c249de4abee059"
+    },
+    {
+      "from": "phd_project/templates/oet/medication_prescription.oet",
+      "to": "phd_project/openehr/templates/oet/medication_prescription.oet",
+      "sha256": "cc765c46591a787fdbd819f27641907eaace1c9b451c0a34f6c13b598e7e6e4e"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/investigation_request.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/investigation_request.oet.json",
+      "sha256": "5df76e8f166bb49176dc2f8bc0fcb0eead55caaaac58ab36bb8b37d3c8b7906e"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/structured_scales.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/structured_scales.oet.json",
+      "sha256": "7a25f770cd35b1741687fb50b141c8a3cee09c273e1ee71362f94ab66b0deb2c"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/medication_prescription.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/medication_prescription.oet.json",
+      "sha256": "2299ddd480f0b9007d30992c898ad3ab3be432c78fecd22f71d83da37b75f847"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/adherence.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/adherence.oet.json",
+      "sha256": "d79b0704feea8dbb0151cf8d977def9214e276b9be187a3141e90ee568878bd8"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/symptom_function.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/symptom_function.oet.json",
+      "sha256": "406893076cba9815e717f20069de98e1eae44e79a3e6eb4e24ba12608a45791c"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/shared_decision.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/shared_decision.oet.json",
+      "sha256": "358022d69610ab2aa634e97498ff29147e8b3b6a8b1c80b534cd8b871bab3ffa"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/investigation_results.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/investigation_results.oet.json",
+      "sha256": "d31e2563f59c99498093f5415f1d7a54cd7cfacc61c529fafeb9a5664cbc25d0"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/medication_use.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/medication_use.oet.json",
+      "sha256": "64aaa4822298854127e1d1fb2d47d1eb1ecbc4d541ec54026fdd5d027e1cd62c"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/treatment_review.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/treatment_review.oet.json",
+      "sha256": "81f6b6861bb86e7175d6896589613e72db672b25875a7ce66bcfd09be2f333ca"
+    },
+    {
+      "from": "phd_project/data/json/template-packages/adverse_effects.oet.json",
+      "to": "phd_project/openehr/data/json/template-packages/adverse_effects.oet.json",
+      "sha256": "8b40fad8565b188cc99c4286481e84f22a4890166e909a57976ab70f1b540794"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/treatment_review.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/treatment_review.webtemplate.json",
+      "sha256": "cb2cce34a0b14f1063a3d14eaef75d27b57f45c0fefd3e17ee10623aff8f3c92"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/symptom_function.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/symptom_function.webtemplate.json",
+      "sha256": "1476d0d205b2a1213e1f025a51958000073f2f84dcc71b1f2f0759c36675e81a"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/shared_decision.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/shared_decision.webtemplate.json",
+      "sha256": "5f49f03d0dbbf7074cb34471aced9c1adbc4e5033167a48278f52ac4202e6bf4"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/adherence.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/adherence.webtemplate.json",
+      "sha256": "807c7de2375948b609b2b3f0fdf4e2c1b64449362df0230cd4137f76ecea603c"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/structured_scales.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/structured_scales.webtemplate.json",
+      "sha256": "609930a787f715b972c0ab1c55124a13aa3939cc9b957370f6ea3be079c159a9"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/investigation_request.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/investigation_request.webtemplate.json",
+      "sha256": "0e7aa9a4dd5c357f0794d7f574b2f261e4ae0fb3f5afb76a85e6aa0888a05465"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/investigation_results.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/investigation_results.webtemplate.json",
+      "sha256": "cfd51676c3c696cdf600f0625863a4270b608d359e3b9beaf8328c8a81a52415"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/medication_prescription.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/medication_prescription.webtemplate.json",
+      "sha256": "cb59f8499a0e5203bd7dde0869017cb0484d9b625c335630d4522f4eee08686e"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/adverse_effects.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/adverse_effects.webtemplate.json",
+      "sha256": "b4b7d527c92f8f130fa6ac1fd5b65b5272335449dfa543df02ba5d85dd3524cb"
+    },
+    {
+      "from": "phd_project/data/json/web-templates/medication_use.webtemplate.json",
+      "to": "phd_project/openehr/data/json/web-templates/medication_use.webtemplate.json",
+      "sha256": "97d6012ff5783426f51c63731b2f7da278f109e1123cafffcabf828f09aaad20"
+    }
+  ],
+  "clinicalSourceBytesChanged": false,
+  "descriptorNormalizations": [
+    {
+      "path": "phd_project/openehr/data/json/template-packages/structured_scales.oet.json",
+      "sha256": "1b2f5d2562ddb4b3956f5721c4ee11488005554de752bf765de10b267ed15c11",
+      "reason": "Update live repository_path pointers only; pinned provenance paths and hashes remain historical."
+    },
+    {
+      "path": "phd_project/openehr/data/json/template-packages/adherence.oet.json",
+      "sha256": "954bdebc1d9491f84ac3fafb8c0edf6ac3c63c8d9f86e5146e4c3665ebd4c5c6",
+      "reason": "Update live repository_path pointers only; pinned provenance paths and hashes remain historical."
+    }
+  ]
+}
