@@ -2,6 +2,23 @@
   "archetypes": [
     {
       "git_blob": {
+        "sha1": "b704ff6a6285912381245d63c06beece9be0601e",
+        "sha256": "80e8fa6b88ecca04691e4d858b864fb113e5f332b0846361f6566cc532643514"
+      },
+      "identifier": "openEHR-EHR-CLUSTER.problem_qualifier.v2",
+      "path": "archetypes/openEHR-EHR-CLUSTER.problem_qualifier.v2.adl",
+      "provenance": {
+        "kind": "personal_repository",
+        "path": "phd_project/openehr/archetypes/openEHR-EHR-CLUSTER.problem_qualifier.v2.adl",
+        "ref": "24f03f9e7d631a960ce35336b311844b27dbcec8",
+        "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
+        "sha256": "4cab5c5e3763fb8444559082891c1bb3162d29f42513a5cc9eeca8b645cac0d9"
+      },
+      "repository_path": "phd_project/openehr/archetypes/openEHR-EHR-CLUSTER.problem_qualifier.v2.adl",
+      "sha256": "4cab5c5e3763fb8444559082891c1bb3162d29f42513a5cc9eeca8b645cac0d9"
+    },
+    {
+      "git_blob": {
         "sha1": "1f8c252f6f1da01429abdc7db35898bf42e0dafe",
         "sha256": "aeecdaff7f15795c4aa9196b189f059590a6543c40811b93167e6e46a54e6c49"
       },
@@ -10,7 +27,7 @@
       "provenance": {
         "kind": "personal_repository",
         "path": "AKII/archetypes/openEHR-EHR-COMPOSITION.encounter.v1.adl",
-        "ref": "67b67326fc771ad2e2d5736705538132e3eab75e",
+        "ref": "24f03f9e7d631a960ce35336b311844b27dbcec8",
         "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
         "sha256": "b39e31818bbefd125531597f8ec755daf1662e9838e8bc770b719507c73d5141"
       },
@@ -27,7 +44,7 @@
       "provenance": {
         "kind": "personal_repository",
         "path": "AKII/archetypes/openEHR-EHR-EVALUATION.problem_diagnosis.v1.adl",
-        "ref": "67b67326fc771ad2e2d5736705538132e3eab75e",
+        "ref": "24f03f9e7d631a960ce35336b311844b27dbcec8",
         "repository": "25f33de4-3b5d-4362-9c9a-5d901477651f",
         "sha256": "1abbe988bd8a4e040c93c5a2c9e74e2c620fa6704400060bd9f091b9410156ba"
       },
@@ -57,13 +74,7 @@
       "original_translations_preserved": true,
       "output_language_policy": "complete_languages_only",
       "output_languages": [
-        "ca",
-        "de",
-        "en",
-        "es",
-        "fr",
-        "nb",
-        "sv"
+        "en"
       ],
       "primary_language": "en",
       "primary_language_terms": "PASS",
@@ -78,26 +89,26 @@
       "source": "openEHR/specifications-ITS-XML",
       "status": "PASS"
     },
-    "outputSha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
+    "outputSha256": "636080a3cde8dff7203786d42d2a8c8ec3e4175592260450a6f1685f99b6ca85",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/diagnosis.opt",
-      "sha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6"
+      "sha256": "636080a3cde8dff7203786d42d2a8c8ec3e4175592260450a6f1685f99b6ca85"
     },
     {
       "kind": "web_template",
       "path": "data/json/web-templates/diagnosis.webtemplate.json",
-      "sha256": "3acead7a88b5236eb0963b1c7c663d89a6920b5f9d6ec962520c013b8c2b8fac"
+      "sha256": "95fc552a47f4a0bfb637d7a24d178835d00a45cb5f5b87ca8b712ef19b50e14e"
     }
   ],
   "schema": "openehr-template-package/2",
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/diagnosis.oet",
-    "sha256": "cf585f54ba09e73f22a73448fba96fa62b9631aee7d11de7782aab204dbfb148"
+    "sha256": "d345af53af1ddee8e120a3e049ac1381abc1366d603075eadd997b116df2b1c1"
   },
   "versioning": "git-history-stable-paths"
 }

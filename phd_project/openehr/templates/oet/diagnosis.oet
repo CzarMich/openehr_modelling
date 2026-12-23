@@ -1,15 +1,17 @@
 <template xmlns="openEHR/v1/Template">
-  <id>1b61e69a-e284-4a96-b777-b2e0032c98a3</id>
+  <id>34e39efa-0c7d-466b-9a52-f1987cb3cb57</id>
   <name>Diagnosis assessment</name>
   <description>
     <lifecycle_state>Initial</lifecycle_state>
     <details>
-      <purpose>Draft model: Diagnosis assessment</purpose>
+      <purpose>Draft diagnosis assessment with coded status and diagnostic certainty.</purpose>
       <use></use>
       <misuse></misuse>
     </details>
   </description>
   <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
-    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" path="/content" />
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" path="/content">
+      <Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" path="/data[at0001]/items[at0046]" />
+    </Content>
   </definition>
 </template>

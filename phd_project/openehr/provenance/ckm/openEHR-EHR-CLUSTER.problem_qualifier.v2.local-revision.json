@@ -1,0 +1,30 @@
+{
+  "status": "LOCAL_EDITORIAL_DRAFT_NOT_CKM_RELEASE",
+  "clinicalApproval": false,
+  "identifier": "openEHR-EHR-CLUSTER.problem_qualifier.v2",
+  "originalSource": "https://ckm.openehr.org/ckm/rest/v1/archetypes/1013.1.6653/adl",
+  "originalSha256": "70098e5dd2b225443621243a9e2e91bd07727220042798fc5eaa8465550d2850",
+  "originalBytesPath": "phd_project/openehr/provenance/ckm/openEHR-EHR-CLUSTER.problem_qualifier.v2.adl.original",
+  "localSha256": "4cab5c5e3763fb8444559082891c1bb3162d29f42513a5cc9eeca8b645cac0d9",
+  "localRevisionUuid": "0227ae7f-da49-4c8b-acae-d2401a22db9f",
+  "changes": [
+    {
+      "language": "en",
+      "code": "at0108",
+      "field": "description",
+      "value": "Affirmative response for Admission diagnosis.",
+      "basis": "Existing authored term label Yes in the Admission diagnosis element."
+    },
+    {
+      "language": "en",
+      "code": "at0109",
+      "field": "description",
+      "value": "Negative response for Admission diagnosis.",
+      "basis": "Existing authored term label No in the Admission diagnosis element."
+    }
+  ],
+  "clinicalDefinitionUnchanged": true,
+  "translationsPreserved": true,
+  "upstreamNoticesPreserved": true,
+  "nativeCompilation": "PASS_WITH_OPEN_SECONDARY_TRANSLATION_FINDINGS"
+}
