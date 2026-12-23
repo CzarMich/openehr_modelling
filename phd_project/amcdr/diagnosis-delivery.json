@@ -1,0 +1,163 @@
+{
+  "status": "REGISTERED_UI_CONFIRMED",
+  "clinicalApproval": false,
+  "sourceCommit": "a5a70817e97390c50d525c947697ee1db934ddb0",
+  "originalDeliveryCommit": "2ef2a8ac291cfc7cc2689d5f517cf53007a2ff88",
+  "sourcePath": "phd_project/openehr/templates/oet/diagnosis.oet",
+  "sourceSha256": "cf585f54ba09e73f22a73448fba96fa62b9631aee7d11de7782aab204dbfb148",
+  "optPath": "phd_project/openehr/templates/opt/diagnosis.opt",
+  "optSha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
+  "originalOptSha256": "a7af84fbee2a41affbf86b0b61df9337f8c86406426dd214f6e9b34ac5a08818",
+  "modivaraRuntimeCommit": "2fe2b465094e17b1c38811168ad7f498385ff9d6",
+  "modivaraProductionPromotionRun": 51414332672,
+  "sourceConstraintsUnchanged": true,
+  "outputLanguages": [
+    "ca",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "nb",
+    "sv"
+  ],
+  "originalMultilingualDependenciesPreserved": true,
+  "inventedTranslations": false,
+  "registry": {
+    "key": "phd-diagnosis",
+    "name": "PhD Diagnosis assessment",
+    "semanticVersion": "0.1.0",
+    "registrationMethod": "authenticated_browser_ui",
+    "uploadAcknowledgement": "Template saved",
+    "libraryPresenceConfirmed": true,
+    "importPreviewChecksumMatched": true,
+    "registryRevisionUuid": null,
+    "persistedSourceReadback": "PASS",
+    "readbackMethod": "authenticated browser Export OPT, downloaded file SHA-256",
+    "readbackSha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6"
+  },
+  "compositionValidation": {
+    "source_sha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
+    "all_passed": true,
+    "cases": [
+      {
+        "case": "valid_diagnosis",
+        "expected_error": null,
+        "actual_valid": true,
+        "passed": true,
+        "issues": []
+      },
+      {
+        "case": "missing_diagnosis_name",
+        "expected_error": "node_occurrences_violation",
+        "actual_valid": false,
+        "passed": true,
+        "issues": [
+          {
+            "code": "container_cardinality_violation",
+            "path": "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items",
+            "message": "Container member count differs from the template.",
+            "evidence": {
+              "expected": {
+                "minimum": 1,
+                "maximum": null
+              },
+              "actual": 0
+            }
+          },
+          {
+            "code": "node_occurrences_violation",
+            "path": "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0002]",
+            "message": "Node occurrence count differs from the template.",
+            "evidence": {
+              "expected": {
+                "minimum": 1,
+                "maximum": 1
+              },
+              "actual": 0
+            }
+          }
+        ]
+      },
+      {
+        "case": "wrong_text_primitive_type",
+        "expected_error": "invalid_rm_primitive",
+        "actual_valid": false,
+        "passed": true,
+        "issues": [
+          {
+            "code": "invalid_rm_primitive",
+            "path": "/content/0/data/items/0/value/value",
+            "message": "This value does not match the RM primitive type.",
+            "evidence": {
+              "expected_type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "case": "unexpected_element_path",
+        "expected_error": "unexpected_or_ambiguous_node",
+        "actual_valid": false,
+        "passed": true,
+        "issues": [
+          {
+            "code": "unexpected_or_ambiguous_node",
+            "path": "/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items",
+            "message": "No unique template constraint accepts this node.",
+            "evidence": {
+              "expected_rm_types": [
+                "CLUSTER",
+                "ELEMENT"
+              ],
+              "expected_node_ids": [
+                "at0002",
+                "at0079",
+                "at0009",
+                "at0012",
+                "at0039",
+                "at0078",
+                "at0077",
+                "at0003",
+                "at0005",
+                "at0080",
+                "at0043",
+                "at0072",
+                "at0030",
+                "at0046",
+                "at0073",
+                "at0069"
+              ],
+              "provided_rm_type": "ELEMENT",
+              "provided_node_id": "at9999"
+            }
+          }
+        ]
+      },
+      {
+        "case": "wrong_template_identifier",
+        "expected_error": "template_id_mismatch",
+        "actual_valid": false,
+        "passed": true,
+        "issues": [
+          {
+            "code": "template_id_mismatch",
+            "path": "/archetype_details/template_id",
+            "message": "The composition must declare the exact OPT template identifier."
+          }
+        ]
+      }
+    ],
+    "persistence_performed": false,
+    "clinical_approval": false
+  },
+  "clinicalCompositionsCreated": false,
+  "mappingExecuted": false,
+  "cqlDataContractValidation": "not_run",
+  "openFindings": [
+    "Incomplete secondary translations remain reported in native compilation evidence.",
+    "Terminology bindings have not been independently qualified.",
+    "Source requirement coverage remains partial, including identifiers, source/author context and partial-date precision.",
+    "Archetype Designer round-trip validation has not been executed for this revision.",
+    "Exact registered revision UUID remains outstanding; persisted OPT export/readback checksum matches Git."
+  ]
+}

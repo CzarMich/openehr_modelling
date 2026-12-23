@@ -7,12 +7,14 @@
     {
       "key": "phd-schizophrenia-diagnosis-review",
       "source": {
-        "path": "schizophrenia_bank/templates/opt/Schizophrenia_diagnosis_review.opt",
-        "sha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
+        "path": "phd_project/openehr/templates/opt/diagnosis.opt",
+        "sha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
+        "sourceCommit": "a5a70817e97390c50d525c947697ee1db934ddb0",
+        "registryKey": "phd-diagnosis",
         "registryRevisionUuid": null
       },
-      "finding": "Candidate clinical diagnosis mapping. Preserve free text; do not invent terminology coding.",
-      "status": "PROPOSED_NOT_REGISTERED",
+      "finding": "Diagnosis assessment is registered and its raw OPT passed deployed admission plus five stateless synthetic composition checks. HYQDiagnosis remains a candidate; exact revision pins, complete source coverage and runtime projection are not qualified.",
+      "status": "SOURCE_REGISTERED_MAPPING_PROPOSED",
       "coverageValidation": "not_run",
       "target": {
         "id": "HYQDiagnosis",
@@ -20,7 +22,14 @@
         "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQDiagnosis.json",
         "sha256": "f07c7ba92d2483d910cbd8b153d0bb2080ca58b238ef3ec10a3e0ae7b3471109",
         "registryRevisionUuid": null
-      }
+      },
+      "sourceHistory": [
+        {
+          "path": "schizophrenia_bank/templates/opt/Schizophrenia_diagnosis_review.opt",
+          "sha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
+          "registryRevisionUuid": null
+        }
+      ]
     },
     {
       "key": "phd-medication-prescription",

@@ -2,7 +2,7 @@
 
 The source inventory pins the original model bytes to repository commit 67b67326fc771ad2e2d5736705538132e3eab75e. Eleven compiled FHIR StructureDefinitions were uploaded through the authenticated AMCDR interface; all eleven names were visible in the mapping target selector. The observations do not establish exact persisted-content readback, runtime mapping validity or clinical approval.
 
-The eleven raw OPTs pass local admission and parsing with the pending universal repair in AMCDR PR 71. They have not been imported into production. Hosted delivery is blocked by the locked Pillow dependency advisory CVE-2026-137940; no audit exception or production rollout was used.
+The original eleven raw OPTs pass local admission and parsing with the pending universal repair in AMCDR PR 71. The newly delivered Diagnosis assessment package is recorded separately in diagnosis-delivery.json: its exact Git OPT passed the deployed AMCDR qualifier and five stateless synthetic composition checks, and was registered through the authenticated browser as phd-diagnosis v0.1.0. AMCDR's exported registered OPT has the same SHA-256 as Git. No clinical compositions were created; the other original OPTs have not been imported into production. Hosted delivery is blocked by the locked Pillow dependency advisory CVE-2026-137940; no audit exception or production rollout was used.
 
 ## Primary capture and evaluation flow
 
@@ -30,7 +30,7 @@ Where a template spans multiple resource types, a dedicated Bundle profile is on
 
 | openEHR template | FHIR project profile | Qualification |
 | --- | --- | --- |
-| Diagnosis review | HYQDiagnosis | Candidate Condition mapping |
+| Diagnosis assessment | HYQDiagnosis | Source registered as phd-diagnosis v0.1.0; Condition mapping remains a candidate |
 | Medication prescription | HYQPrescribing | MedicationRequest, not dispensing |
 | Medication use | HYQReportedUse | Reported-use branch only |
 | Investigation request | HYQRequests | ServiceRequest |
@@ -46,7 +46,7 @@ HYQPatient is for patient identity and subject references. HYQEncounter provides
 
 ## Resume procedure
 
-1. Resolve the dependency delivery gate, run all hosted checks and deploy the reviewed AMCDR repair.
+1. Preserve the registered diagnosis package and its current evidence. Resolve the AMCDR dependency delivery gate before deploying its pending universal repair for the other model families.
 2. Confirm source hashes, import the unchanged OPTs and record registered revision UUIDs plus persisted-content checksums for both standards.
 3. Verify full-template coverage, then register each draft mapping with exactly one designated profile and pin both registered revision UUIDs.
 4. Bind exact scalar fields, terminology, references and repeated groups. Preserve unresolved findings.
