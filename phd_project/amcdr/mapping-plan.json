@@ -11,17 +11,16 @@
         "sha256": "dea7e9af67cdbfe1fccd9d07f2d396f6c4490dec1c216664a6564bfd4079ca33",
         "registryRevisionUuid": null
       },
-      "targets": [
-        {
-          "id": "HYQDiagnosis",
-          "registryKey": "phd-hyq-diagnosis",
-          "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQDiagnosis.json",
-          "sha256": "f07c7ba92d2483d910cbd8b153d0bb2080ca58b238ef3ec10a3e0ae7b3471109",
-          "registryRevisionUuid": null
-        }
-      ],
       "finding": "Candidate clinical diagnosis mapping. Preserve free text; do not invent terminology coding.",
-      "status": "PROPOSED_NOT_REGISTERED"
+      "status": "PROPOSED_NOT_REGISTERED",
+      "coverageValidation": "not_run",
+      "target": {
+        "id": "HYQDiagnosis",
+        "registryKey": "phd-hyq-diagnosis",
+        "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQDiagnosis.json",
+        "sha256": "f07c7ba92d2483d910cbd8b153d0bb2080ca58b238ef3ec10a3e0ae7b3471109",
+        "registryRevisionUuid": null
+      }
     },
     {
       "key": "phd-medication-prescription",
@@ -30,17 +29,16 @@
         "sha256": "5e3716815894ca1dd2409ce34c2b22f631ad3bb1d5b11ced693885772c2f00b1",
         "registryRevisionUuid": null
       },
-      "targets": [
-        {
-          "id": "HYQPrescribing",
-          "registryKey": "phd-hyq-prescribing",
-          "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQPrescribing.json",
-          "sha256": "46ed45b791cde81e18d89026f71470428c5d098bd960f8a32506e2fd4cf271b2",
-          "registryRevisionUuid": null
-        }
-      ],
       "finding": "Prescription intent is distinct from dispensing, administration and reported use.",
-      "status": "PROPOSED_NOT_REGISTERED"
+      "status": "PROPOSED_NOT_REGISTERED",
+      "coverageValidation": "not_run",
+      "target": {
+        "id": "HYQPrescribing",
+        "registryKey": "phd-hyq-prescribing",
+        "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQPrescribing.json",
+        "sha256": "46ed45b791cde81e18d89026f71470428c5d098bd960f8a32506e2fd4cf271b2",
+        "registryRevisionUuid": null
+      }
     },
     {
       "key": "phd-medication-use",
@@ -49,17 +47,16 @@
         "sha256": "c0e11ca3de222f62af6e821257364a68d7aa85e7f3891228fa11628d1c47f93f",
         "registryRevisionUuid": null
       },
-      "targets": [
-        {
-          "id": "HYQReportedUse",
-          "registryKey": "phd-hyq-reported-use",
-          "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQReportedUse.json",
-          "sha256": "834ddb45715a52367e037ef260748414f3e76e79232e588a001f55dc92ea6c91",
-          "registryRevisionUuid": null
-        }
-      ],
       "finding": "Use the reported medication statement branch. ACTION medication is not dispensing evidence.",
-      "status": "PROPOSED_NOT_REGISTERED"
+      "status": "PROPOSED_NOT_REGISTERED",
+      "coverageValidation": "not_run",
+      "target": {
+        "id": "HYQReportedUse",
+        "registryKey": "phd-hyq-reported-use",
+        "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQReportedUse.json",
+        "sha256": "834ddb45715a52367e037ef260748414f3e76e79232e588a001f55dc92ea6c91",
+        "registryRevisionUuid": null
+      }
     },
     {
       "key": "phd-investigation-request",
@@ -68,17 +65,16 @@
         "sha256": "840f3472a6f085644e7b2bb2a9332206f1d7b59ce066245e7b5cf4c3e52f0d8f",
         "registryRevisionUuid": null
       },
-      "targets": [
-        {
-          "id": "HYQRequests",
-          "registryKey": "phd-hyq-requests",
-          "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQRequests.json",
-          "sha256": "db7525e9810ccd5d4407bd86d860a7d0ea8ce095970e3327d00fcfc47d8b4f8a",
-          "registryRevisionUuid": null
-        }
-      ],
       "finding": "Request intent and service timing need explicit bindings and reference handling.",
-      "status": "PROPOSED_NOT_REGISTERED"
+      "status": "PROPOSED_NOT_REGISTERED",
+      "coverageValidation": "not_run",
+      "target": {
+        "id": "HYQRequests",
+        "registryKey": "phd-hyq-requests",
+        "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQRequests.json",
+        "sha256": "db7525e9810ccd5d4407bd86d860a7d0ea8ce095970e3327d00fcfc47d8b4f8a",
+        "registryRevisionUuid": null
+      }
     },
     {
       "key": "phd-treatment-review",
@@ -87,7 +83,11 @@
         "sha256": "b9a93a80b28e65ba08d222fca4d0342a468ec8e024c6ef5f374ceb2c31bbb0df",
         "registryRevisionUuid": null
       },
-      "targets": [
+      "finding": "One dedicated profile must cover the treatment-review template's full exposure and assessed-response scope. HYQEpisodes and HYQResponse constrain different resource types; neither has been established as the sole complete counterpart. Review a suitable aggregate profile rather than declaring two direct targets.",
+      "status": "SINGLE_PROFILE_DESIGN_REQUIRED",
+      "coverageValidation": "not_run",
+      "target": null,
+      "candidateProfilesForDesignReview": [
         {
           "id": "HYQEpisodes",
           "registryKey": "phd-hyq-episodes",
@@ -102,9 +102,7 @@
           "sha256": "6e42d1b35142ad0658f6fb784ccb16d68b0194d4081077d6be5930af027d5808",
           "registryRevisionUuid": null
         }
-      ],
-      "finding": "MedicationStatement represents exposure episodes; ClinicalImpression represents assessed response. They are separate resources.",
-      "status": "PROPOSED_NOT_REGISTERED"
+      ]
     },
     {
       "key": "phd-symptom-function",
@@ -113,17 +111,16 @@
         "sha256": "99c1d690a6f7f21a4f42304beda1b5621e6c3670ee8a8e0aa744237743a35b34",
         "registryRevisionUuid": null
       },
-      "targets": [
-        {
-          "id": "HYQSymptoms",
-          "registryKey": "phd-hyq-symptoms",
-          "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQSymptoms.json",
-          "sha256": "90e12b5f3f0a91ebedb8c2f772b8712f44719925d38ff4280b0becf1aed49360",
-          "registryRevisionUuid": null
-        }
-      ],
       "finding": "Potentially multiple Observations with clinical concepts, values and context; do not flatten unrelated measures.",
-      "status": "PROPOSED_NOT_REGISTERED"
+      "status": "PROPOSED_NOT_REGISTERED",
+      "coverageValidation": "not_run",
+      "target": {
+        "id": "HYQSymptoms",
+        "registryKey": "phd-hyq-symptoms",
+        "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQSymptoms.json",
+        "sha256": "90e12b5f3f0a91ebedb8c2f772b8712f44719925d38ff4280b0becf1aed49360",
+        "registryRevisionUuid": null
+      }
     },
     {
       "key": "phd-structured-scales",
@@ -132,17 +129,16 @@
         "sha256": "245c91b872ed77f183fa794593adec372c7ae28da7a1c2ca58e8790e366426aa",
         "registryRevisionUuid": null
       },
-      "targets": [
-        {
-          "id": "HYQScales",
-          "registryKey": "phd-hyq-scales",
-          "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQScales.json",
-          "sha256": "b09c885b96cdaeca678d8ac610a0ff1a8d9ba39a2809aa6ea70066e6aef9bc08",
-          "registryRevisionUuid": null
-        }
-      ],
       "finding": "Requires an agreed Questionnaire and item identities/scoring semantics. Generic reported values do not establish a licensed PANSS/AIMS implementation.",
-      "status": "PROPOSED_NOT_REGISTERED"
+      "status": "PROPOSED_NOT_REGISTERED",
+      "coverageValidation": "not_run",
+      "target": {
+        "id": "HYQScales",
+        "registryKey": "phd-hyq-scales",
+        "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQScales.json",
+        "sha256": "b09c885b96cdaeca678d8ac610a0ff1a8d9ba39a2809aa6ea70066e6aef9bc08",
+        "registryRevisionUuid": null
+      }
     },
     {
       "key": "phd-adherence",
@@ -151,9 +147,10 @@
         "sha256": "5e2d4f1dafdbfa25a4eb20510187ce41d0dc7c5517e103fe6bd432b69c08a721",
         "registryRevisionUuid": null
       },
-      "targets": [],
       "finding": "HYQAdherence is FSH-only; compile and validate its StructureDefinition before registration.",
-      "status": "MISSING_COMPILED_TARGET_PROFILE"
+      "status": "MISSING_COMPILED_TARGET_PROFILE",
+      "coverageValidation": "not_run",
+      "target": null
     },
     {
       "key": "phd-adverse-effects",
@@ -162,9 +159,10 @@
         "sha256": "bcb2c66f3d7aea96b914698014569396c135711d2f29249af25d53ae458f6482",
         "registryRevisionUuid": null
       },
-      "targets": [],
       "finding": "HYQAdverse is FSH-only. Distinguish an adverse event from adverse-reaction risk and monitoring.",
-      "status": "MISSING_COMPILED_TARGET_PROFILE"
+      "status": "MISSING_COMPILED_TARGET_PROFILE",
+      "coverageValidation": "not_run",
+      "target": null
     },
     {
       "key": "phd-investigation-results",
@@ -173,9 +171,10 @@
         "sha256": "5a9f6fb6097227f4db327c30136d0b281711d60aa1a3d4205084948e6e6bdb32",
         "registryRevisionUuid": null
       },
-      "targets": [],
-      "finding": "HYQResults and HYQVitals are FSH-only; separate laboratory and vital-sign semantics.",
-      "status": "MISSING_COMPILED_TARGET_PROFILE"
+      "finding": "A single designated profile must cover the investigation-results template. HYQResults and HYQVitals are separate FSH-only candidates, not two direct targets. Review full-template coverage and model the single counterpart before registration.",
+      "status": "MISSING_COMPILED_TARGET_PROFILE",
+      "coverageValidation": "not_run",
+      "target": null
     },
     {
       "key": "phd-shared-decision",
@@ -184,9 +183,10 @@
         "sha256": "f7a1eae1fe08a61722e283404c5594f66b1500b88107d0e3d903f847a3edfe41",
         "registryRevisionUuid": null
       },
-      "targets": [],
       "finding": "No matching compiled project profile established. Review Goal/CarePlan and shared-decision representation.",
-      "status": "MISSING_COMPILED_TARGET_PROFILE"
+      "status": "MISSING_COMPILED_TARGET_PROFILE",
+      "coverageValidation": "not_run",
+      "target": null
     }
   ],
   "contextProfiles": [
@@ -206,6 +206,14 @@
   "blockingFindings": [
     "OPT admission repair is not deployed; production OPT imports have not occurred.",
     "Registered revision UUIDs and persisted source hashes require readback before mapping registration.",
-    "Mappings need required-field, terminology, references, repeat-group and synthetic positive/negative validation."
-  ]
+    "Mappings need required-field, terminology, references, repeat-group and synthetic positive/negative validation.",
+    "Every completed mapping must have exactly one designated profile with verified full-template coverage; unresolved pairings are not complete."
+  ],
+  "mappingPolicy": {
+    "templateToProfileCardinality": "1:1",
+    "requiredTargetProfilesPerCompletedMapping": 1,
+    "fullTemplateCoverageRequired": true,
+    "unresolvedTargetMustRemainUnassigned": true,
+    "note": "Project design rule. Supporting resource profiles are dependencies and are not additional direct template mapping targets."
+  }
 }
