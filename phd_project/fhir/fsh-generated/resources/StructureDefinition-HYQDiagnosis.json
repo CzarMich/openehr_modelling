@@ -1,0 +1,1986 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "HYQDiagnosis",
+  "url": "https://hygeoniq.com/fhir/StructureDefinition/HYQDiagnosis",
+  "version": "0.1.0",
+  "name": "HYQDiagnosis",
+  "title": "HYQ Diagnosis",
+  "status": "draft",
+  "description": "Research draft for documented diagnosis in synthetic schizophrenia scenarios; diagnostic certainty and evidence remain explicit.",
+  "fhirVersion": "4.0.1",
+  "mapping": [
+    {
+      "identity": "workflow",
+      "uri": "http://hl7.org/fhir/workflow",
+      "name": "Workflow Pattern"
+    },
+    {
+      "identity": "sct-concept",
+      "uri": "http://snomed.info/conceptdomain",
+      "name": "SNOMED CT Concept Domain Binding"
+    },
+    {
+      "identity": "v2",
+      "uri": "http://hl7.org/v2",
+      "name": "HL7 v2 Mapping"
+    },
+    {
+      "identity": "rim",
+      "uri": "http://hl7.org/v3",
+      "name": "RIM Mapping"
+    },
+    {
+      "identity": "w5",
+      "uri": "http://hl7.org/fhir/fivews",
+      "name": "FiveWs Pattern Mapping"
+    },
+    {
+      "identity": "sct-attr",
+      "uri": "http://snomed.org/attributebinding",
+      "name": "SNOMED CT Attribute Binding"
+    }
+  ],
+  "kind": "resource",
+  "abstract": false,
+  "type": "Condition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Condition",
+  "derivation": "constraint",
+  "snapshot": {
+    "element": [
+      {
+        "id": "Condition",
+        "path": "Condition",
+        "short": "Detailed information about conditions, problems or diagnoses",
+        "definition": "A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition",
+          "min": 0,
+          "max": "*"
+        },
+        "constraint": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+                "valueBoolean": true
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation",
+                "valueMarkdown": "Most systems will expect a clinicalStatus to be valued for problem-list-items that are managed over time, but might not need a clinicalStatus for point in time encounter-diagnosis."
+              }
+            ],
+            "key": "con-3",
+            "severity": "warning",
+            "human": "Condition.clinicalStatus SHALL be present if verificationStatus is not entered-in-error and category is problem-list-item",
+            "expression": "clinicalStatus.exists() or verificationStatus.coding.where(system='http://terminology.hl7.org/CodeSystem/condition-ver-status' and code = 'entered-in-error').exists() or category.select($this='problem-list-item').empty()",
+            "xpath": "exists(f:clinicalStatus) or exists(f:verificationStatus/f:coding/f:code/@value='entered-in-error') or not(exists(category[@value='problem-list-item']))"
+          },
+          {
+            "key": "con-4",
+            "severity": "error",
+            "human": "If condition is abated, then clinicalStatus must be either inactive, resolved, or remission",
+            "expression": "abatement.empty() or clinicalStatus.coding.where(system='http://terminology.hl7.org/CodeSystem/condition-clinical' and (code='resolved' or code='remission' or code='inactive')).exists()",
+            "xpath": "not(exists(*[starts-with(local-name(.), 'abatement')])) or exists(f:clinicalStatus/f:coding[f:system/@value='http://terminology.hl7.org/CodeSystem/condition-clinical' and f:code/@value=('resolved', 'remission', 'inactive')])"
+          },
+          {
+            "key": "con-5",
+            "severity": "error",
+            "human": "Condition.clinicalStatus SHALL NOT be present if verification Status is entered-in-error",
+            "expression": "verificationStatus.coding.where(system='http://terminology.hl7.org/CodeSystem/condition-ver-status' and code='entered-in-error').empty() or clinicalStatus.empty()",
+            "xpath": "not(exists(f:verificationStatus/f:coding[f:system/@value='http://terminology.hl7.org/CodeSystem/condition-ver-status' and f:code/@value='entered-in-error'])) or not(exists(f:clinicalStatus))"
+          },
+          {
+            "key": "dom-2",
+            "severity": "error",
+            "human": "If the resource is contained in another resource, it SHALL NOT contain nested Resources",
+            "expression": "contained.contained.empty()",
+            "xpath": "not(parent::f:contained and f:contained)",
+            "source": "http://hl7.org/fhir/StructureDefinition/DomainResource"
+          },
+          {
+            "key": "dom-3",
+            "severity": "error",
+            "human": "If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource",
+            "expression": "contained.where((('#'+id in (%resource.descendants().reference | %resource.descendants().as(canonical) | %resource.descendants().as(uri) | %resource.descendants().as(url))) or descendants().where(reference = '#').exists() or descendants().where(as(canonical) = '#').exists() or descendants().where(as(canonical) = '#').exists()).not()).trace('unmatched', id).empty()",
+            "xpath": "not(exists(for $id in f:contained/*/f:id/@value return $contained[not(parent::*/descendant::f:reference/@value=concat('#', $contained/*/id/@value) or descendant::f:reference[@value='#'])]))",
+            "source": "http://hl7.org/fhir/StructureDefinition/DomainResource"
+          },
+          {
+            "key": "dom-4",
+            "severity": "error",
+            "human": "If a resource is contained in another resource, it SHALL NOT have a meta.versionId or a meta.lastUpdated",
+            "expression": "contained.meta.versionId.empty() and contained.meta.lastUpdated.empty()",
+            "xpath": "not(exists(f:contained/*/f:meta/f:versionId)) and not(exists(f:contained/*/f:meta/f:lastUpdated))",
+            "source": "http://hl7.org/fhir/StructureDefinition/DomainResource"
+          },
+          {
+            "key": "dom-5",
+            "severity": "error",
+            "human": "If a resource is contained in another resource, it SHALL NOT have a security label",
+            "expression": "contained.meta.security.empty()",
+            "xpath": "not(exists(f:contained/*/f:meta/f:security))",
+            "source": "http://hl7.org/fhir/StructureDefinition/DomainResource"
+          },
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice",
+                "valueBoolean": true
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation",
+                "valueMarkdown": "When a resource has no narrative, only systems that fully understand the data can display the resource to a human safely. Including a human readable representation in the resource makes for a much more robust eco-system and cheaper handling of resources by intermediary systems. Some ecosystems restrict distribution of resources to only those systems that do fully understand the resources, and as a consequence implementers may believe that the narrative is superfluous. However experience shows that such eco-systems often open up to new participants over time."
+              }
+            ],
+            "key": "dom-6",
+            "severity": "warning",
+            "human": "A resource should have narrative for robust management",
+            "expression": "text.`div`.exists()",
+            "xpath": "exists(f:text/h:div)",
+            "source": "http://hl7.org/fhir/StructureDefinition/DomainResource"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "Entity. Role, or Act"
+          },
+          {
+            "identity": "workflow",
+            "map": "Event"
+          },
+          {
+            "identity": "sct-concept",
+            "map": "< 243796009 |Situation with explicit context| : 246090004 |Associated finding| = ( ( < 404684003 |Clinical finding| MINUS ( << 420134006 |Propensity to adverse reactions| OR << 473010000 |Hypersensitivity condition| OR << 79899007 |Drug interaction| OR << 69449002 |Drug action| OR << 441742003 |Evaluation finding| OR << 307824009 |Administrative status| OR << 385356007 |Tumor stage finding|)) OR < 272379006 |Event|)"
+          },
+          {
+            "identity": "v2",
+            "map": "PPR message"
+          },
+          {
+            "identity": "rim",
+            "map": "Observation[classCode=OBS, moodCode=EVN, code=ASSERTION, value<Diagnosis]"
+          }
+        ]
+      },
+      {
+        "id": "Condition.id",
+        "path": "Condition.id",
+        "short": "Logical id of this artifact",
+        "definition": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+        "comment": "The only time that a resource does not have an id is when it is being submitted to the server using a create operation.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Resource.id",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "http://hl7.org/fhirpath/System.String",
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+                "valueUrl": "string"
+              }
+            ]
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true
+      },
+      {
+        "id": "Condition.meta",
+        "path": "Condition.meta",
+        "short": "Metadata about the resource",
+        "definition": "The metadata about the resource. This is content that is maintained by the infrastructure. Changes to the content might not always be associated with version changes to the resource.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Resource.meta",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "Meta"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true
+      },
+      {
+        "id": "Condition.implicitRules",
+        "path": "Condition.implicitRules",
+        "short": "A set of rules under which this content was created",
+        "definition": "A reference to a set of rules that were followed when the resource was constructed, and which must be understood when processing the content. Often, this is a reference to an implementation guide that defines the special rules along with other profiles etc.",
+        "comment": "Asserting this rule set restricts the content to be only understood by a limited set of trading partners. This inherently limits the usefulness of the data in the long term. However, the existing health eco-system is highly fractured, and not yet ready to define, collect, and exchange data in a generally computable sense. Wherever possible, implementers and/or specification writers should avoid using this element. Often, when used, the URL is a reference to an implementation guide that defines these special rules as part of it's narrative along with other profiles, value sets, etc.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Resource.implicitRules",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "uri"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": true,
+        "isModifierReason": "This element is labeled as a modifier because the implicit rules may provide additional knowledge about the resource that modifies it's meaning or interpretation",
+        "isSummary": true
+      },
+      {
+        "id": "Condition.language",
+        "path": "Condition.language",
+        "short": "Language of the resource content",
+        "definition": "The base language in which the resource is written.",
+        "comment": "Language is provided to support indexing and accessibility (typically, services such as text to speech use the language tag). The html language tag in the narrative applies  to the narrative. The language tag on the resource may be used to specify the language of other presentations generated from the data in the resource. Not all the content has to be in the base language. The Resource.language should not be assumed to apply to the narrative automatically. If a language is specified, it should it also be specified on the div element in the html (see rules in HTML5 for information about the relationship between xml:lang and the html lang attribute).",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Resource.language",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet",
+              "valueCanonical": "http://hl7.org/fhir/ValueSet/all-languages"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "Language"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-isCommonBinding",
+              "valueBoolean": true
+            }
+          ],
+          "strength": "preferred",
+          "description": "A human language.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/languages"
+        }
+      },
+      {
+        "id": "Condition.text",
+        "path": "Condition.text",
+        "short": "Text summary of the resource, for human interpretation",
+        "definition": "A human-readable narrative that contains a summary of the resource and can be used to represent the content of the resource to a human. The narrative need not encode all the structured data, but is required to contain sufficient detail to make it \"clinically safe\" for a human to just read the narrative. Resource definitions may define what content should be represented in the narrative to ensure clinical safety.",
+        "comment": "Contained resources do not have narrative. Resources that are not contained SHOULD have a narrative. In some cases, a resource may only have text with little or no additional discrete data (as long as all minOccurs=1 elements are satisfied).  This may be necessary for data from legacy systems where information is captured as a \"text blob\" or where text is additionally entered raw or narrated and encoded information is added later.",
+        "alias": [
+          "narrative",
+          "html",
+          "xhtml",
+          "display"
+        ],
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "DomainResource.text",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "Narrative"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "Act.text?"
+          }
+        ]
+      },
+      {
+        "id": "Condition.contained",
+        "path": "Condition.contained",
+        "short": "Contained, inline Resources",
+        "definition": "These resources do not have an independent existence apart from the resource that contains them - they cannot be identified independently, and nor can they have their own independent transaction scope.",
+        "comment": "This should never be done when the content can be identified properly, as once identification is lost, it is extremely difficult (and context dependent) to restore it again. Contained resources may have profiles and tags In their meta elements, but SHALL NOT have security labels.",
+        "alias": [
+          "inline resources",
+          "anonymous resources",
+          "contained resources"
+        ],
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "DomainResource.contained",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Resource"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "N/A"
+          }
+        ]
+      },
+      {
+        "id": "Condition.extension",
+        "path": "Condition.extension",
+        "short": "Additional content defined by implementations",
+        "definition": "May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
+        "comment": "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
+        "alias": [
+          "extensions",
+          "user content"
+        ],
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "DomainResource.extension",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Extension"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          },
+          {
+            "key": "ext-1",
+            "severity": "error",
+            "human": "Must have either extensions or value[x], not both",
+            "expression": "extension.exists() != value.exists()",
+            "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+            "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "N/A"
+          }
+        ]
+      },
+      {
+        "id": "Condition.modifierExtension",
+        "path": "Condition.modifierExtension",
+        "short": "Extensions that cannot be ignored",
+        "definition": "May be used to represent additional information that is not part of the basic definition of the resource and that modifies the understanding of the element that contains it and/or the understanding of the containing element's descendants. Usually modifier elements provide negation or qualification. To make the use of extensions safe and manageable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer is allowed to define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension. Applications processing a resource are required to check for modifier extensions.\n\nModifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).",
+        "comment": "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
+        "requirements": "Modifier extensions allow for extensions that *cannot* be safely ignored to be clearly distinguished from the vast majority of extensions which can be safely ignored.  This promotes interoperability by eliminating the need for implementers to prohibit the presence of extensions. For further information, see the [definition of modifier extensions](extensibility.html#modifierExtension).",
+        "alias": [
+          "extensions",
+          "user content"
+        ],
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "DomainResource.modifierExtension",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Extension"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          },
+          {
+            "key": "ext-1",
+            "severity": "error",
+            "human": "Must have either extensions or value[x], not both",
+            "expression": "extension.exists() != value.exists()",
+            "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+            "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+          }
+        ],
+        "isModifier": true,
+        "isModifierReason": "Modifier extensions are expected to modify the meaning or interpretation of the resource that contains them",
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "N/A"
+          }
+        ]
+      },
+      {
+        "id": "Condition.identifier",
+        "path": "Condition.identifier",
+        "short": "External Ids for this condition",
+        "definition": "Business identifiers assigned to this condition by the performer or other systems which remain constant as the resource is updated and propagates from server to server.",
+        "comment": "This is a business identifier, not a resource identifier (see [discussion](resource.html#identifiers)).  It is best practice for the identifier to only appear on a single resource instance, however business practices may occasionally dictate that multiple resource instances with the same identifier can exist - possibly even with different resource types.  For example, multiple Patient and a Person resource instance might share the same social insurance number.",
+        "requirements": "Allows identification of the condition as it is known by various participating systems and in a way that remains consistent across servers.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.identifier",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.identifier"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.identifier"
+          },
+          {
+            "identity": "rim",
+            "map": ".id"
+          }
+        ]
+      },
+      {
+        "id": "Condition.clinicalStatus",
+        "path": "Condition.clinicalStatus",
+        "short": "active | recurrence | relapse | inactive | remission | resolved",
+        "definition": "The clinical status of the condition.",
+        "comment": "The data type is CodeableConcept because clinicalStatus has some clinical judgment involved, such that there might need to be more specificity than the required FHIR value set allows. For example, a SNOMED coding might allow for additional specificity.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.clinicalStatus",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "condition": [
+          "con-3",
+          "con-4",
+          "con-5"
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": true,
+        "isModifierReason": "This element is labeled as a modifier because the status contains codes that mark the condition as no longer active.",
+        "isSummary": true,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ConditionClinicalStatus"
+            }
+          ],
+          "strength": "required",
+          "description": "The clinical status of the condition or diagnosis.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/condition-clinical|4.0.1"
+        },
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.status"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.status"
+          },
+          {
+            "identity": "sct-concept",
+            "map": "< 303105007 |Disease phases|"
+          },
+          {
+            "identity": "v2",
+            "map": "PRB-14"
+          },
+          {
+            "identity": "rim",
+            "map": "Observation ACT\n.inboundRelationship[typeCode=COMP].source[classCode=OBS, code=\"clinicalStatus\", moodCode=EVN].value"
+          }
+        ]
+      },
+      {
+        "id": "Condition.verificationStatus",
+        "path": "Condition.verificationStatus",
+        "short": "unconfirmed | provisional | differential | confirmed | refuted | entered-in-error",
+        "definition": "The verification status to support the clinical status of the condition.",
+        "comment": "verificationStatus is not required.  For example, when a patient has abdominal pain in the ED, there is not likely going to be a verification status.\nThe data type is CodeableConcept because verificationStatus has some clinical judgment involved, such that there might need to be more specificity than the required FHIR value set allows. For example, a SNOMED coding might allow for additional specificity.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.verificationStatus",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "condition": [
+          "con-3",
+          "con-5"
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "mustSupport": true,
+        "isModifier": true,
+        "isModifierReason": "This element is labeled as a modifier because the status contains the code refuted and entered-in-error that mark the Condition as not currently valid.",
+        "isSummary": true,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ConditionVerificationStatus"
+            }
+          ],
+          "strength": "required",
+          "description": "The verification status to support or decline the clinical status of the condition or diagnosis.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/condition-ver-status|4.0.1"
+        },
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.status"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.status"
+          },
+          {
+            "identity": "sct-concept",
+            "map": "< 410514004 |Finding context value|"
+          },
+          {
+            "identity": "v2",
+            "map": "PRB-13"
+          },
+          {
+            "identity": "rim",
+            "map": "Observation ACT\n.inboundRelationship[typeCode=COMP].source[classCode=OBS, code=\"verificationStatus\", moodCode=EVN].value"
+          },
+          {
+            "identity": "sct-attr",
+            "map": "408729009"
+          }
+        ]
+      },
+      {
+        "id": "Condition.category",
+        "path": "Condition.category",
+        "short": "problem-list-item | encounter-diagnosis",
+        "definition": "A category assigned to the condition.",
+        "comment": "The categorization is often highly contextual and may appear poorly differentiated or not very useful in other contexts.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.category",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ConditionCategory"
+            }
+          ],
+          "strength": "extensible",
+          "description": "A category assigned to the condition.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/condition-category"
+        },
+        "mapping": [
+          {
+            "identity": "w5",
+            "map": "FiveWs.class"
+          },
+          {
+            "identity": "sct-concept",
+            "map": "< 404684003 |Clinical finding|"
+          },
+          {
+            "identity": "v2",
+            "map": "'problem' if from PRB-3. 'diagnosis' if from DG1 segment in PV1 message"
+          },
+          {
+            "identity": "rim",
+            "map": ".code"
+          }
+        ]
+      },
+      {
+        "id": "Condition.severity",
+        "path": "Condition.severity",
+        "short": "Subjective severity of condition",
+        "definition": "A subjective assessment of the severity of the condition as evaluated by the clinician.",
+        "comment": "Coding of the severity with a terminology is preferred, where possible.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.severity",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ConditionSeverity"
+            }
+          ],
+          "strength": "preferred",
+          "description": "A subjective assessment of the severity of the condition as evaluated by the clinician.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/condition-severity"
+        },
+        "mapping": [
+          {
+            "identity": "w5",
+            "map": "FiveWs.grade"
+          },
+          {
+            "identity": "sct-concept",
+            "map": "< 272141005 |Severities|"
+          },
+          {
+            "identity": "v2",
+            "map": "PRB-26 / ABS-3"
+          },
+          {
+            "identity": "rim",
+            "map": "Can be pre/post-coordinated into value.  Or ./inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\"severity\"].value"
+          },
+          {
+            "identity": "sct-attr",
+            "map": "246112005"
+          }
+        ]
+      },
+      {
+        "id": "Condition.code",
+        "path": "Condition.code",
+        "short": "Identification of the condition, problem or diagnosis",
+        "definition": "Identification of the condition, problem or diagnosis.",
+        "requirements": "0..1 to account for primarily narrative only resources.",
+        "alias": [
+          "type"
+        ],
+        "min": 1,
+        "max": "1",
+        "base": {
+          "path": "Condition.code",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ConditionKind"
+            }
+          ],
+          "strength": "example",
+          "description": "Identification of the condition or diagnosis.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/condition-code"
+        },
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.code"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.what[x]"
+          },
+          {
+            "identity": "sct-concept",
+            "map": "code 246090004 |Associated finding| (< 404684003 |Clinical finding| MINUS\n<< 420134006 |Propensity to adverse reactions| MINUS \n<< 473010000 |Hypersensitivity condition| MINUS \n<< 79899007 |Drug interaction| MINUS\n<< 69449002 |Drug action| MINUS \n<< 441742003 |Evaluation finding| MINUS \n<< 307824009 |Administrative status| MINUS \n<< 385356007 |Tumor stage finding|) \nOR < 413350009 |Finding with explicit context|\nOR < 272379006 |Event|"
+          },
+          {
+            "identity": "v2",
+            "map": "PRB-3"
+          },
+          {
+            "identity": "rim",
+            "map": ".value"
+          },
+          {
+            "identity": "sct-attr",
+            "map": "246090004"
+          }
+        ]
+      },
+      {
+        "id": "Condition.bodySite",
+        "path": "Condition.bodySite",
+        "short": "Anatomical location, if relevant",
+        "definition": "The anatomical location where this condition manifests itself.",
+        "comment": "Only used if not implicit in code found in Condition.code. If the use case requires attributes from the BodySite resource (e.g. to identify and track separately) then use the standard extension [bodySite](extension-bodysite.html).  May be a summary code, or a reference to a very precise definition of the location, or both.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.bodySite",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "BodySite"
+            }
+          ],
+          "strength": "example",
+          "description": "Codes describing anatomical locations. May include laterality.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/body-site"
+        },
+        "mapping": [
+          {
+            "identity": "sct-concept",
+            "map": "< 442083009  |Anatomical or acquired body structure|"
+          },
+          {
+            "identity": "rim",
+            "map": ".targetBodySiteCode"
+          },
+          {
+            "identity": "sct-attr",
+            "map": "363698007"
+          }
+        ]
+      },
+      {
+        "id": "Condition.subject",
+        "path": "Condition.subject",
+        "short": "Who has the condition?",
+        "definition": "Indicates the patient or group who the condition record is associated with.",
+        "requirements": "Group is typically used for veterinary or public health use cases.",
+        "alias": [
+          "patient"
+        ],
+        "min": 1,
+        "max": "1",
+        "base": {
+          "path": "Condition.subject",
+          "min": 1,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Patient",
+              "http://hl7.org/fhir/StructureDefinition/Group"
+            ]
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.subject"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.subject[x]"
+          },
+          {
+            "identity": "v2",
+            "map": "PID-3"
+          },
+          {
+            "identity": "rim",
+            "map": ".participation[typeCode=SBJ].role[classCode=PAT]"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.subject"
+          }
+        ]
+      },
+      {
+        "id": "Condition.encounter",
+        "path": "Condition.encounter",
+        "short": "Encounter created as part of",
+        "definition": "The Encounter during which this Condition was created or to which the creation of this record is tightly associated.",
+        "comment": "This will typically be the encounter the event occurred within, but some activities may be initiated prior to or after the official completion of an encounter but still be tied to the context of the encounter. This record indicates the encounter this particular record is associated with.  In the case of a \"new\" diagnosis reflecting ongoing/revised information about the condition, this might be distinct from the first encounter in which the underlying condition was first \"known\".",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.encounter",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Encounter"
+            ]
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "mustSupport": true,
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.context"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.context"
+          },
+          {
+            "identity": "v2",
+            "map": "PV1-19 (+PV1-54)"
+          },
+          {
+            "identity": "rim",
+            "map": ".inboundRelationship[typeCode=COMP].source[classCode=ENC, moodCode=EVN]"
+          }
+        ]
+      },
+      {
+        "id": "Condition.onset[x]",
+        "path": "Condition.onset[x]",
+        "short": "Estimated or actual date,  date-time, or age",
+        "definition": "Estimated or actual date or date-time  the condition began, in the opinion of the clinician.",
+        "comment": "Age is generally used when the patient reports an age at which the Condition began to occur.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.onset[x]",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "dateTime"
+          },
+          {
+            "code": "Age"
+          },
+          {
+            "code": "Period"
+          },
+          {
+            "code": "Range"
+          },
+          {
+            "code": "string"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.occurrence[x]"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.init"
+          },
+          {
+            "identity": "v2",
+            "map": "PRB-16"
+          },
+          {
+            "identity": "rim",
+            "map": ".effectiveTime.low or .inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\"age at onset\"].value"
+          }
+        ]
+      },
+      {
+        "id": "Condition.abatement[x]",
+        "path": "Condition.abatement[x]",
+        "short": "When in resolution/remission",
+        "definition": "The date or estimated date that the condition resolved or went into remission. This is called \"abatement\" because of the many overloaded connotations associated with \"remission\" or \"resolution\" - Conditions are never really resolved, but they can abate.",
+        "comment": "There is no explicit distinction between resolution and remission because in many cases the distinction is not clear. Age is generally used when the patient reports an age at which the Condition abated.  If there is no abatement element, it is unknown whether the condition has resolved or entered remission; applications and users should generally assume that the condition is still valid.  When abatementString exists, it implies the condition is abated.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.abatement[x]",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "dateTime"
+          },
+          {
+            "code": "Age"
+          },
+          {
+            "code": "Period"
+          },
+          {
+            "code": "Range"
+          },
+          {
+            "code": "string"
+          }
+        ],
+        "condition": [
+          "con-4"
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "w5",
+            "map": "FiveWs.done[x]"
+          },
+          {
+            "identity": "rim",
+            "map": ".effectiveTime.high or .inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\"age at remission\"].value or .inboundRelationship[typeCode=SUBJ]source[classCode=CONC, moodCode=EVN].status=completed"
+          }
+        ]
+      },
+      {
+        "id": "Condition.recordedDate",
+        "path": "Condition.recordedDate",
+        "short": "Date record was first recorded",
+        "definition": "The recordedDate represents when this particular Condition record was created in the system, which is often a system-generated date.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.recordedDate",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "mustSupport": true,
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "w5",
+            "map": "FiveWs.recorded"
+          },
+          {
+            "identity": "v2",
+            "map": "REL-11"
+          },
+          {
+            "identity": "rim",
+            "map": ".participation[typeCode=AUT].time"
+          }
+        ]
+      },
+      {
+        "id": "Condition.recorder",
+        "path": "Condition.recorder",
+        "short": "Who recorded the condition",
+        "definition": "Individual who recorded the record and takes responsibility for its content.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.recorder",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Practitioner",
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+              "http://hl7.org/fhir/StructureDefinition/Patient",
+              "http://hl7.org/fhir/StructureDefinition/RelatedPerson"
+            ]
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "w5",
+            "map": "FiveWs.author"
+          },
+          {
+            "identity": "rim",
+            "map": ".participation[typeCode=AUT].role"
+          }
+        ]
+      },
+      {
+        "id": "Condition.asserter",
+        "path": "Condition.asserter",
+        "short": "Person who asserts this condition",
+        "definition": "Individual who is making the condition statement.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.asserter",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Practitioner",
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+              "http://hl7.org/fhir/StructureDefinition/Patient",
+              "http://hl7.org/fhir/StructureDefinition/RelatedPerson"
+            ]
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "w5",
+            "map": "FiveWs.source"
+          },
+          {
+            "identity": "v2",
+            "map": "REL-7.1 identifier + REL-7.12 type code"
+          },
+          {
+            "identity": "rim",
+            "map": ".participation[typeCode=INF].role"
+          }
+        ]
+      },
+      {
+        "id": "Condition.stage",
+        "path": "Condition.stage",
+        "short": "Stage/grade, usually assessed formally",
+        "definition": "Clinical stage or grade of a condition. May include formal severity assessments.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.stage",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "con-1",
+            "severity": "error",
+            "human": "Stage SHALL have summary or assessment",
+            "expression": "summary.exists() or assessment.exists()",
+            "xpath": "exists(f:summary) or exists(f:assessment)"
+          },
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "./inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\"stage/grade\"]"
+          }
+        ]
+      },
+      {
+        "id": "Condition.stage.id",
+        "path": "Condition.stage.id",
+        "representation": [
+          "xmlAttr"
+        ],
+        "short": "Unique id for inter-element referencing",
+        "definition": "Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Element.id",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "http://hl7.org/fhirpath/System.String",
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+                "valueUrl": "string"
+              }
+            ]
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "n/a"
+          }
+        ]
+      },
+      {
+        "id": "Condition.stage.extension",
+        "path": "Condition.stage.extension",
+        "short": "Additional content defined by implementations",
+        "definition": "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
+        "comment": "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
+        "alias": [
+          "extensions",
+          "user content"
+        ],
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Element.extension",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Extension"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          },
+          {
+            "key": "ext-1",
+            "severity": "error",
+            "human": "Must have either extensions or value[x], not both",
+            "expression": "extension.exists() != value.exists()",
+            "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+            "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "n/a"
+          }
+        ]
+      },
+      {
+        "id": "Condition.stage.modifierExtension",
+        "path": "Condition.stage.modifierExtension",
+        "short": "Extensions that cannot be ignored even if unrecognized",
+        "definition": "May be used to represent additional information that is not part of the basic definition of the element and that modifies the understanding of the element in which it is contained and/or the understanding of the containing element's descendants. Usually modifier elements provide negation or qualification. To make the use of extensions safe and manageable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension. Applications processing a resource are required to check for modifier extensions.\n\nModifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).",
+        "comment": "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
+        "requirements": "Modifier extensions allow for extensions that *cannot* be safely ignored to be clearly distinguished from the vast majority of extensions which can be safely ignored.  This promotes interoperability by eliminating the need for implementers to prohibit the presence of extensions. For further information, see the [definition of modifier extensions](extensibility.html#modifierExtension).",
+        "alias": [
+          "extensions",
+          "user content",
+          "modifiers"
+        ],
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "BackboneElement.modifierExtension",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Extension"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          },
+          {
+            "key": "ext-1",
+            "severity": "error",
+            "human": "Must have either extensions or value[x], not both",
+            "expression": "extension.exists() != value.exists()",
+            "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+            "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+          }
+        ],
+        "isModifier": true,
+        "isModifierReason": "Modifier extensions are expected to modify the meaning or interpretation of the element that contains them",
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "N/A"
+          }
+        ]
+      },
+      {
+        "id": "Condition.stage.summary",
+        "path": "Condition.stage.summary",
+        "short": "Simple summary (disease specific)",
+        "definition": "A simple summary of the stage such as \"Stage 3\". The determination of the stage is disease-specific.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.stage.summary",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "condition": [
+          "con-1"
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ConditionStage"
+            }
+          ],
+          "strength": "example",
+          "description": "Codes describing condition stages (e.g. Cancer stages).",
+          "valueSet": "http://hl7.org/fhir/ValueSet/condition-stage"
+        },
+        "mapping": [
+          {
+            "identity": "sct-concept",
+            "map": "< 254291000 |Staging and scales|"
+          },
+          {
+            "identity": "v2",
+            "map": "PRB-14"
+          },
+          {
+            "identity": "rim",
+            "map": ".value"
+          }
+        ]
+      },
+      {
+        "id": "Condition.stage.assessment",
+        "path": "Condition.stage.assessment",
+        "short": "Formal record of assessment",
+        "definition": "Reference to a formal record of the evidence on which the staging assessment is based.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.stage.assessment",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/ClinicalImpression",
+              "http://hl7.org/fhir/StructureDefinition/DiagnosticReport",
+              "http://hl7.org/fhir/StructureDefinition/Observation"
+            ]
+          }
+        ],
+        "condition": [
+          "con-1"
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": ".self"
+          }
+        ]
+      },
+      {
+        "id": "Condition.stage.type",
+        "path": "Condition.stage.type",
+        "short": "Kind of staging",
+        "definition": "The kind of staging, such as pathological or clinical staging.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Condition.stage.type",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ConditionStageType"
+            }
+          ],
+          "strength": "example",
+          "description": "Codes describing the kind of condition staging (e.g. clinical or pathological).",
+          "valueSet": "http://hl7.org/fhir/ValueSet/condition-stage-type"
+        },
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "./inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\"stage type\"]"
+          }
+        ]
+      },
+      {
+        "id": "Condition.evidence",
+        "path": "Condition.evidence",
+        "short": "Supporting evidence",
+        "definition": "Supporting evidence / manifestations that are the basis of the Condition's verification status, such as evidence that confirmed or refuted the condition.",
+        "comment": "The evidence may be a simple list of coded symptoms/manifestations, or references to observations or formal assessments, or both.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.evidence",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "con-2",
+            "severity": "error",
+            "human": "evidence SHALL have code or details",
+            "expression": "code.exists() or detail.exists()",
+            "xpath": "exists(f:code) or exists(f:detail)"
+          },
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": ".outboundRelationship[typeCode=SPRT].target[classCode=OBS, moodCode=EVN]"
+          }
+        ]
+      },
+      {
+        "id": "Condition.evidence.id",
+        "path": "Condition.evidence.id",
+        "representation": [
+          "xmlAttr"
+        ],
+        "short": "Unique id for inter-element referencing",
+        "definition": "Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.",
+        "min": 0,
+        "max": "1",
+        "base": {
+          "path": "Element.id",
+          "min": 0,
+          "max": "1"
+        },
+        "type": [
+          {
+            "code": "http://hl7.org/fhirpath/System.String",
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+                "valueUrl": "string"
+              }
+            ]
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "n/a"
+          }
+        ]
+      },
+      {
+        "id": "Condition.evidence.extension",
+        "path": "Condition.evidence.extension",
+        "short": "Additional content defined by implementations",
+        "definition": "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
+        "comment": "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
+        "alias": [
+          "extensions",
+          "user content"
+        ],
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Element.extension",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Extension"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          },
+          {
+            "key": "ext-1",
+            "severity": "error",
+            "human": "Must have either extensions or value[x], not both",
+            "expression": "extension.exists() != value.exists()",
+            "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+            "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "n/a"
+          }
+        ]
+      },
+      {
+        "id": "Condition.evidence.modifierExtension",
+        "path": "Condition.evidence.modifierExtension",
+        "short": "Extensions that cannot be ignored even if unrecognized",
+        "definition": "May be used to represent additional information that is not part of the basic definition of the element and that modifies the understanding of the element in which it is contained and/or the understanding of the containing element's descendants. Usually modifier elements provide negation or qualification. To make the use of extensions safe and manageable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension. Applications processing a resource are required to check for modifier extensions.\n\nModifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).",
+        "comment": "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
+        "requirements": "Modifier extensions allow for extensions that *cannot* be safely ignored to be clearly distinguished from the vast majority of extensions which can be safely ignored.  This promotes interoperability by eliminating the need for implementers to prohibit the presence of extensions. For further information, see the [definition of modifier extensions](extensibility.html#modifierExtension).",
+        "alias": [
+          "extensions",
+          "user content",
+          "modifiers"
+        ],
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "BackboneElement.modifierExtension",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Extension"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          },
+          {
+            "key": "ext-1",
+            "severity": "error",
+            "human": "Must have either extensions or value[x], not both",
+            "expression": "extension.exists() != value.exists()",
+            "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+            "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+          }
+        ],
+        "isModifier": true,
+        "isModifierReason": "Modifier extensions are expected to modify the meaning or interpretation of the element that contains them",
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "rim",
+            "map": "N/A"
+          }
+        ]
+      },
+      {
+        "id": "Condition.evidence.code",
+        "path": "Condition.evidence.code",
+        "short": "Manifestation/symptom",
+        "definition": "A manifestation or symptom that led to the recording of this condition.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.evidence.code",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "condition": [
+          "con-2"
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "binding": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+              "valueString": "ManifestationOrSymptom"
+            }
+          ],
+          "strength": "example",
+          "description": "Codes that describe the manifestation or symptoms of a condition.",
+          "valueSet": "http://hl7.org/fhir/ValueSet/manifestation-or-symptom"
+        },
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.reasonCode"
+          },
+          {
+            "identity": "w5",
+            "map": "FiveWs.why[x]"
+          },
+          {
+            "identity": "sct-concept",
+            "map": "< 404684003 |Clinical finding|"
+          },
+          {
+            "identity": "rim",
+            "map": "[code=\"diagnosis\"].value"
+          }
+        ]
+      },
+      {
+        "id": "Condition.evidence.detail",
+        "path": "Condition.evidence.detail",
+        "short": "Supporting information found elsewhere",
+        "definition": "Links to other relevant information, including pathology reports.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.evidence.detail",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Resource"
+            ]
+          }
+        ],
+        "condition": [
+          "con-2"
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": true,
+        "mapping": [
+          {
+            "identity": "w5",
+            "map": "FiveWs.why[x]"
+          },
+          {
+            "identity": "rim",
+            "map": ".self"
+          }
+        ]
+      },
+      {
+        "id": "Condition.note",
+        "path": "Condition.note",
+        "short": "Additional information about the Condition",
+        "definition": "Additional information about the Condition. This is a general notes/comments entry  for description of the Condition, its diagnosis and prognosis.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "Condition.note",
+          "min": 0,
+          "max": "*"
+        },
+        "type": [
+          {
+            "code": "Annotation"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "ele-1",
+            "severity": "error",
+            "human": "All FHIR elements must have a @value or children",
+            "expression": "hasValue() or (children().count() > id.count())",
+            "xpath": "@value|f:*|h:div",
+            "source": "http://hl7.org/fhir/StructureDefinition/Element"
+          }
+        ],
+        "isModifier": false,
+        "isSummary": false,
+        "mapping": [
+          {
+            "identity": "workflow",
+            "map": "Event.note"
+          },
+          {
+            "identity": "v2",
+            "map": "NTE child of PRB"
+          },
+          {
+            "identity": "rim",
+            "map": ".inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\"annotation\"].value"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "Condition.verificationStatus",
+        "path": "Condition.verificationStatus",
+        "mustSupport": true
+      },
+      {
+        "id": "Condition.code",
+        "path": "Condition.code",
+        "min": 1
+      },
+      {
+        "id": "Condition.encounter",
+        "path": "Condition.encounter",
+        "mustSupport": true
+      },
+      {
+        "id": "Condition.recordedDate",
+        "path": "Condition.recordedDate",
+        "mustSupport": true
+      }
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><h2>HYQ Diagnosis</h2><p>Research draft for documented diagnosis in synthetic schizophrenia scenarios; diagnostic certainty and evidence remain explicit.</p><h3>Model identity and metadata</h3><pre>{\n  &quot;resourceType&quot;: &quot;StructureDefinition&quot;,\n  &quot;id&quot;: &quot;HYQDiagnosis&quot;,\n  &quot;url&quot;: &quot;https://hygeoniq.com/fhir/StructureDefinition/HYQDiagnosis&quot;,\n  &quot;version&quot;: &quot;0.1.0&quot;,\n  &quot;name&quot;: &quot;HYQDiagnosis&quot;,\n  &quot;title&quot;: &quot;HYQ Diagnosis&quot;,\n  &quot;status&quot;: &quot;draft&quot;,\n  &quot;description&quot;: &quot;Research draft for documented diagnosis in synthetic schizophrenia scenarios; diagnostic certainty and evidence remain explicit.&quot;,\n  &quot;fhirVersion&quot;: &quot;4.0.1&quot;,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;uri&quot;: &quot;http://hl7.org/fhir/workflow&quot;,\n      &quot;name&quot;: &quot;Workflow Pattern&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;uri&quot;: &quot;http://snomed.info/conceptdomain&quot;,\n      &quot;name&quot;: &quot;SNOMED CT Concept Domain Binding&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;uri&quot;: &quot;http://hl7.org/v2&quot;,\n      &quot;name&quot;: &quot;HL7 v2 Mapping&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;uri&quot;: &quot;http://hl7.org/v3&quot;,\n      &quot;name&quot;: &quot;RIM Mapping&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;uri&quot;: &quot;http://hl7.org/fhir/fivews&quot;,\n      &quot;name&quot;: &quot;FiveWs Pattern Mapping&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-attr&quot;,\n      &quot;uri&quot;: &quot;http://snomed.org/attributebinding&quot;,\n      &quot;name&quot;: &quot;SNOMED CT Attribute Binding&quot;\n    }\n  ],\n  &quot;kind&quot;: &quot;resource&quot;,\n  &quot;abstract&quot;: false,\n  &quot;type&quot;: &quot;Condition&quot;,\n  &quot;baseDefinition&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Condition&quot;,\n  &quot;derivation&quot;: &quot;constraint&quot;\n}</pre><h3>Authored constraints</h3><table border=\"1\"><thead><tr><th>Element</th><th>Cardinality</th><th>Definition and constraints</th></tr></thead><tbody><tr><td>Condition.verificationStatus</td><td>inherited..inherited</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.verificationStatus&quot;,\n  &quot;path&quot;: &quot;Condition.verificationStatus&quot;,\n  &quot;mustSupport&quot;: true\n}</pre></td></tr><tr><td>Condition.code</td><td>1..inherited</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.code&quot;,\n  &quot;path&quot;: &quot;Condition.code&quot;,\n  &quot;min&quot;: 1\n}</pre></td></tr><tr><td>Condition.encounter</td><td>inherited..inherited</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.encounter&quot;,\n  &quot;path&quot;: &quot;Condition.encounter&quot;,\n  &quot;mustSupport&quot;: true\n}</pre></td></tr><tr><td>Condition.recordedDate</td><td>inherited..inherited</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.recordedDate&quot;,\n  &quot;path&quot;: &quot;Condition.recordedDate&quot;,\n  &quot;mustSupport&quot;: true\n}</pre></td></tr></tbody></table><h3>Resolved elements</h3><table border=\"1\"><thead><tr><th>Element</th><th>Cardinality</th><th>Definition and constraints</th></tr></thead><tbody><tr><td>Condition</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition&quot;,\n  &quot;path&quot;: &quot;Condition&quot;,\n  &quot;short&quot;: &quot;Detailed information about conditions, problems or diagnoses&quot;,\n  &quot;definition&quot;: &quot;A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;constraint&quot;: [\n    {\n      &quot;extension&quot;: [\n        {\n          &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice&quot;,\n          &quot;valueBoolean&quot;: true\n        },\n        {\n          &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation&quot;,\n          &quot;valueMarkdown&quot;: &quot;Most systems will expect a clinicalStatus to be valued for problem-list-items that are managed over time, but might not need a clinicalStatus for point in time encounter-diagnosis.&quot;\n        }\n      ],\n      &quot;key&quot;: &quot;con-3&quot;,\n      &quot;severity&quot;: &quot;warning&quot;,\n      &quot;human&quot;: &quot;Condition.clinicalStatus SHALL be present if verificationStatus is not entered-in-error and category is problem-list-item&quot;,\n      &quot;expression&quot;: &quot;clinicalStatus.exists() or verificationStatus.coding.where(system=&#39;http://terminology.hl7.org/CodeSystem/condition-ver-status&#39; and code = &#39;entered-in-error&#39;).exists() or category.select($this=&#39;problem-list-item&#39;).empty()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:clinicalStatus) or exists(f:verificationStatus/f:coding/f:code/@value=&#39;entered-in-error&#39;) or not(exists(category[@value=&#39;problem-list-item&#39;]))&quot;\n    },\n    {\n      &quot;key&quot;: &quot;con-4&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;If condition is abated, then clinicalStatus must be either inactive, resolved, or remission&quot;,\n      &quot;expression&quot;: &quot;abatement.empty() or clinicalStatus.coding.where(system=&#39;http://terminology.hl7.org/CodeSystem/condition-clinical&#39; and (code=&#39;resolved&#39; or code=&#39;remission&#39; or code=&#39;inactive&#39;)).exists()&quot;,\n      &quot;xpath&quot;: &quot;not(exists(*[starts-with(local-name(.), &#39;abatement&#39;)])) or exists(f:clinicalStatus/f:coding[f:system/@value=&#39;http://terminology.hl7.org/CodeSystem/condition-clinical&#39; and f:code/@value=(&#39;resolved&#39;, &#39;remission&#39;, &#39;inactive&#39;)])&quot;\n    },\n    {\n      &quot;key&quot;: &quot;con-5&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Condition.clinicalStatus SHALL NOT be present if verification Status is entered-in-error&quot;,\n      &quot;expression&quot;: &quot;verificationStatus.coding.where(system=&#39;http://terminology.hl7.org/CodeSystem/condition-ver-status&#39; and code=&#39;entered-in-error&#39;).empty() or clinicalStatus.empty()&quot;,\n      &quot;xpath&quot;: &quot;not(exists(f:verificationStatus/f:coding[f:system/@value=&#39;http://terminology.hl7.org/CodeSystem/condition-ver-status&#39; and f:code/@value=&#39;entered-in-error&#39;])) or not(exists(f:clinicalStatus))&quot;\n    },\n    {\n      &quot;key&quot;: &quot;dom-2&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;If the resource is contained in another resource, it SHALL NOT contain nested Resources&quot;,\n      &quot;expression&quot;: &quot;contained.contained.empty()&quot;,\n      &quot;xpath&quot;: &quot;not(parent::f:contained and f:contained)&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/DomainResource&quot;\n    },\n    {\n      &quot;key&quot;: &quot;dom-3&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource&quot;,\n      &quot;expression&quot;: &quot;contained.where(((&#39;#&#39;+id in (%resource.descendants().reference | %resource.descendants().as(canonical) | %resource.descendants().as(uri) | %resource.descendants().as(url))) or descendants().where(reference = &#39;#&#39;).exists() or descendants().where(as(canonical) = &#39;#&#39;).exists() or descendants().where(as(canonical) = &#39;#&#39;).exists()).not()).trace(&#39;unmatched&#39;, id).empty()&quot;,\n      &quot;xpath&quot;: &quot;not(exists(for $id in f:contained/*/f:id/@value return $contained[not(parent::*/descendant::f:reference/@value=concat(&#39;#&#39;, $contained/*/id/@value) or descendant::f:reference[@value=&#39;#&#39;])]))&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/DomainResource&quot;\n    },\n    {\n      &quot;key&quot;: &quot;dom-4&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;If a resource is contained in another resource, it SHALL NOT have a meta.versionId or a meta.lastUpdated&quot;,\n      &quot;expression&quot;: &quot;contained.meta.versionId.empty() and contained.meta.lastUpdated.empty()&quot;,\n      &quot;xpath&quot;: &quot;not(exists(f:contained/*/f:meta/f:versionId)) and not(exists(f:contained/*/f:meta/f:lastUpdated))&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/DomainResource&quot;\n    },\n    {\n      &quot;key&quot;: &quot;dom-5&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;If a resource is contained in another resource, it SHALL NOT have a security label&quot;,\n      &quot;expression&quot;: &quot;contained.meta.security.empty()&quot;,\n      &quot;xpath&quot;: &quot;not(exists(f:contained/*/f:meta/f:security))&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/DomainResource&quot;\n    },\n    {\n      &quot;extension&quot;: [\n        {\n          &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice&quot;,\n          &quot;valueBoolean&quot;: true\n        },\n        {\n          &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation&quot;,\n          &quot;valueMarkdown&quot;: &quot;When a resource has no narrative, only systems that fully understand the data can display the resource to a human safely. Including a human readable representation in the resource makes for a much more robust eco-system and cheaper handling of resources by intermediary systems. Some ecosystems restrict distribution of resources to only those systems that do fully understand the resources, and as a consequence implementers may believe that the narrative is superfluous. However experience shows that such eco-systems often open up to new participants over time.&quot;\n        }\n      ],\n      &quot;key&quot;: &quot;dom-6&quot;,\n      &quot;severity&quot;: &quot;warning&quot;,\n      &quot;human&quot;: &quot;A resource should have narrative for robust management&quot;,\n      &quot;expression&quot;: &quot;text.`div`.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:text/h:div)&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/DomainResource&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;Entity. Role, or Act&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 243796009 |Situation with explicit context| : 246090004 |Associated finding| = ( ( &lt; 404684003 |Clinical finding| MINUS ( &lt;&lt; 420134006 |Propensity to adverse reactions| OR &lt;&lt; 473010000 |Hypersensitivity condition| OR &lt;&lt; 79899007 |Drug interaction| OR &lt;&lt; 69449002 |Drug action| OR &lt;&lt; 441742003 |Evaluation finding| OR &lt;&lt; 307824009 |Administrative status| OR &lt;&lt; 385356007 |Tumor stage finding|)) OR &lt; 272379006 |Event|)&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PPR message&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;Observation[classCode=OBS, moodCode=EVN, code=ASSERTION, value&lt;Diagnosis]&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.id</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.id&quot;,\n  &quot;path&quot;: &quot;Condition.id&quot;,\n  &quot;short&quot;: &quot;Logical id of this artifact&quot;,\n  &quot;definition&quot;: &quot;The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.&quot;,\n  &quot;comment&quot;: &quot;The only time that a resource does not have an id is when it is being submitted to the server using a create operation.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Resource.id&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;http://hl7.org/fhirpath/System.String&quot;,\n      &quot;extension&quot;: [\n        {\n          &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type&quot;,\n          &quot;valueUrl&quot;: &quot;string&quot;\n        }\n      ]\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true\n}</pre></td></tr><tr><td>Condition.meta</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.meta&quot;,\n  &quot;path&quot;: &quot;Condition.meta&quot;,\n  &quot;short&quot;: &quot;Metadata about the resource&quot;,\n  &quot;definition&quot;: &quot;The metadata about the resource. This is content that is maintained by the infrastructure. Changes to the content might not always be associated with version changes to the resource.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Resource.meta&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Meta&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true\n}</pre></td></tr><tr><td>Condition.implicitRules</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.implicitRules&quot;,\n  &quot;path&quot;: &quot;Condition.implicitRules&quot;,\n  &quot;short&quot;: &quot;A set of rules under which this content was created&quot;,\n  &quot;definition&quot;: &quot;A reference to a set of rules that were followed when the resource was constructed, and which must be understood when processing the content. Often, this is a reference to an implementation guide that defines the special rules along with other profiles etc.&quot;,\n  &quot;comment&quot;: &quot;Asserting this rule set restricts the content to be only understood by a limited set of trading partners. This inherently limits the usefulness of the data in the long term. However, the existing health eco-system is highly fractured, and not yet ready to define, collect, and exchange data in a generally computable sense. Wherever possible, implementers and/or specification writers should avoid using this element. Often, when used, the URL is a reference to an implementation guide that defines these special rules as part of it&#39;s narrative along with other profiles, value sets, etc.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Resource.implicitRules&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;uri&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: true,\n  &quot;isModifierReason&quot;: &quot;This element is labeled as a modifier because the implicit rules may provide additional knowledge about the resource that modifies it&#39;s meaning or interpretation&quot;,\n  &quot;isSummary&quot;: true\n}</pre></td></tr><tr><td>Condition.language</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.language&quot;,\n  &quot;path&quot;: &quot;Condition.language&quot;,\n  &quot;short&quot;: &quot;Language of the resource content&quot;,\n  &quot;definition&quot;: &quot;The base language in which the resource is written.&quot;,\n  &quot;comment&quot;: &quot;Language is provided to support indexing and accessibility (typically, services such as text to speech use the language tag). The html language tag in the narrative applies  to the narrative. The language tag on the resource may be used to specify the language of other presentations generated from the data in the resource. Not all the content has to be in the base language. The Resource.language should not be assumed to apply to the narrative automatically. If a language is specified, it should it also be specified on the div element in the html (see rules in HTML5 for information about the relationship between xml:lang and the html lang attribute).&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Resource.language&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;code&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet&quot;,\n        &quot;valueCanonical&quot;: &quot;http://hl7.org/fhir/ValueSet/all-languages&quot;\n      },\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;Language&quot;\n      },\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-isCommonBinding&quot;,\n        &quot;valueBoolean&quot;: true\n      }\n    ],\n    &quot;strength&quot;: &quot;preferred&quot;,\n    &quot;description&quot;: &quot;A human language.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/languages&quot;\n  }\n}</pre></td></tr><tr><td>Condition.text</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.text&quot;,\n  &quot;path&quot;: &quot;Condition.text&quot;,\n  &quot;short&quot;: &quot;Text summary of the resource, for human interpretation&quot;,\n  &quot;definition&quot;: &quot;A human-readable narrative that contains a summary of the resource and can be used to represent the content of the resource to a human. The narrative need not encode all the structured data, but is required to contain sufficient detail to make it \\&quot;clinically safe\\&quot; for a human to just read the narrative. Resource definitions may define what content should be represented in the narrative to ensure clinical safety.&quot;,\n  &quot;comment&quot;: &quot;Contained resources do not have narrative. Resources that are not contained SHOULD have a narrative. In some cases, a resource may only have text with little or no additional discrete data (as long as all minOccurs=1 elements are satisfied).  This may be necessary for data from legacy systems where information is captured as a \\&quot;text blob\\&quot; or where text is additionally entered raw or narrated and encoded information is added later.&quot;,\n  &quot;alias&quot;: [\n    &quot;narrative&quot;,\n    &quot;html&quot;,\n    &quot;xhtml&quot;,\n    &quot;display&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;DomainResource.text&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Narrative&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;Act.text?&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.contained</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.contained&quot;,\n  &quot;path&quot;: &quot;Condition.contained&quot;,\n  &quot;short&quot;: &quot;Contained, inline Resources&quot;,\n  &quot;definition&quot;: &quot;These resources do not have an independent existence apart from the resource that contains them - they cannot be identified independently, and nor can they have their own independent transaction scope.&quot;,\n  &quot;comment&quot;: &quot;This should never be done when the content can be identified properly, as once identification is lost, it is extremely difficult (and context dependent) to restore it again. Contained resources may have profiles and tags In their meta elements, but SHALL NOT have security labels.&quot;,\n  &quot;alias&quot;: [\n    &quot;inline resources&quot;,\n    &quot;anonymous resources&quot;,\n    &quot;contained resources&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;DomainResource.contained&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Resource&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;N/A&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.extension</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.extension&quot;,\n  &quot;path&quot;: &quot;Condition.extension&quot;,\n  &quot;short&quot;: &quot;Additional content defined by implementations&quot;,\n  &quot;definition&quot;: &quot;May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.&quot;,\n  &quot;comment&quot;: &quot;There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.&quot;,\n  &quot;alias&quot;: [\n    &quot;extensions&quot;,\n    &quot;user content&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;DomainResource.extension&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Extension&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ext-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Must have either extensions or value[x], not both&quot;,\n      &quot;expression&quot;: &quot;extension.exists() != value.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:extension)!=exists(f:*[starts-with(local-name(.), \\&quot;value\\&quot;)])&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Extension&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;N/A&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.modifierExtension</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.modifierExtension&quot;,\n  &quot;path&quot;: &quot;Condition.modifierExtension&quot;,\n  &quot;short&quot;: &quot;Extensions that cannot be ignored&quot;,\n  &quot;definition&quot;: &quot;May be used to represent additional information that is not part of the basic definition of the resource and that modifies the understanding of the element that contains it and/or the understanding of the containing element&#39;s descendants. Usually modifier elements provide negation or qualification. To make the use of extensions safe and manageable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer is allowed to define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension. Applications processing a resource are required to check for modifier extensions.\\n\\nModifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).&quot;,\n  &quot;comment&quot;: &quot;There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.&quot;,\n  &quot;requirements&quot;: &quot;Modifier extensions allow for extensions that *cannot* be safely ignored to be clearly distinguished from the vast majority of extensions which can be safely ignored.  This promotes interoperability by eliminating the need for implementers to prohibit the presence of extensions. For further information, see the [definition of modifier extensions](extensibility.html#modifierExtension).&quot;,\n  &quot;alias&quot;: [\n    &quot;extensions&quot;,\n    &quot;user content&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;DomainResource.modifierExtension&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Extension&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ext-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Must have either extensions or value[x], not both&quot;,\n      &quot;expression&quot;: &quot;extension.exists() != value.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:extension)!=exists(f:*[starts-with(local-name(.), \\&quot;value\\&quot;)])&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Extension&quot;\n    }\n  ],\n  &quot;isModifier&quot;: true,\n  &quot;isModifierReason&quot;: &quot;Modifier extensions are expected to modify the meaning or interpretation of the resource that contains them&quot;,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;N/A&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.identifier</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.identifier&quot;,\n  &quot;path&quot;: &quot;Condition.identifier&quot;,\n  &quot;short&quot;: &quot;External Ids for this condition&quot;,\n  &quot;definition&quot;: &quot;Business identifiers assigned to this condition by the performer or other systems which remain constant as the resource is updated and propagates from server to server.&quot;,\n  &quot;comment&quot;: &quot;This is a business identifier, not a resource identifier (see [discussion](resource.html#identifiers)).  It is best practice for the identifier to only appear on a single resource instance, however business practices may occasionally dictate that multiple resource instances with the same identifier can exist - possibly even with different resource types.  For example, multiple Patient and a Person resource instance might share the same social insurance number.&quot;,\n  &quot;requirements&quot;: &quot;Allows identification of the condition as it is known by various participating systems and in a way that remains consistent across servers.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.identifier&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Identifier&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.identifier&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.identifier&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.id&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.clinicalStatus</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.clinicalStatus&quot;,\n  &quot;path&quot;: &quot;Condition.clinicalStatus&quot;,\n  &quot;short&quot;: &quot;active | recurrence | relapse | inactive | remission | resolved&quot;,\n  &quot;definition&quot;: &quot;The clinical status of the condition.&quot;,\n  &quot;comment&quot;: &quot;The data type is CodeableConcept because clinicalStatus has some clinical judgment involved, such that there might need to be more specificity than the required FHIR value set allows. For example, a SNOMED coding might allow for additional specificity.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.clinicalStatus&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;condition&quot;: [\n    &quot;con-3&quot;,\n    &quot;con-4&quot;,\n    &quot;con-5&quot;\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: true,\n  &quot;isModifierReason&quot;: &quot;This element is labeled as a modifier because the status contains codes that mark the condition as no longer active.&quot;,\n  &quot;isSummary&quot;: true,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ConditionClinicalStatus&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;required&quot;,\n    &quot;description&quot;: &quot;The clinical status of the condition or diagnosis.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/condition-clinical|4.0.1&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.status&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.status&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 303105007 |Disease phases|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PRB-14&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;Observation ACT\\n.inboundRelationship[typeCode=COMP].source[classCode=OBS, code=\\&quot;clinicalStatus\\&quot;, moodCode=EVN].value&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.verificationStatus</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.verificationStatus&quot;,\n  &quot;path&quot;: &quot;Condition.verificationStatus&quot;,\n  &quot;short&quot;: &quot;unconfirmed | provisional | differential | confirmed | refuted | entered-in-error&quot;,\n  &quot;definition&quot;: &quot;The verification status to support the clinical status of the condition.&quot;,\n  &quot;comment&quot;: &quot;verificationStatus is not required.  For example, when a patient has abdominal pain in the ED, there is not likely going to be a verification status.\\nThe data type is CodeableConcept because verificationStatus has some clinical judgment involved, such that there might need to be more specificity than the required FHIR value set allows. For example, a SNOMED coding might allow for additional specificity.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.verificationStatus&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;condition&quot;: [\n    &quot;con-3&quot;,\n    &quot;con-5&quot;\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;mustSupport&quot;: true,\n  &quot;isModifier&quot;: true,\n  &quot;isModifierReason&quot;: &quot;This element is labeled as a modifier because the status contains the code refuted and entered-in-error that mark the Condition as not currently valid.&quot;,\n  &quot;isSummary&quot;: true,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ConditionVerificationStatus&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;required&quot;,\n    &quot;description&quot;: &quot;The verification status to support or decline the clinical status of the condition or diagnosis.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/condition-ver-status|4.0.1&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.status&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.status&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 410514004 |Finding context value|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PRB-13&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;Observation ACT\\n.inboundRelationship[typeCode=COMP].source[classCode=OBS, code=\\&quot;verificationStatus\\&quot;, moodCode=EVN].value&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-attr&quot;,\n      &quot;map&quot;: &quot;408729009&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.category</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.category&quot;,\n  &quot;path&quot;: &quot;Condition.category&quot;,\n  &quot;short&quot;: &quot;problem-list-item | encounter-diagnosis&quot;,\n  &quot;definition&quot;: &quot;A category assigned to the condition.&quot;,\n  &quot;comment&quot;: &quot;The categorization is often highly contextual and may appear poorly differentiated or not very useful in other contexts.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.category&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ConditionCategory&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;extensible&quot;,\n    &quot;description&quot;: &quot;A category assigned to the condition.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/condition-category&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.class&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 404684003 |Clinical finding|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;&#39;problem&#39; if from PRB-3. &#39;diagnosis&#39; if from DG1 segment in PV1 message&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.code&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.severity</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.severity&quot;,\n  &quot;path&quot;: &quot;Condition.severity&quot;,\n  &quot;short&quot;: &quot;Subjective severity of condition&quot;,\n  &quot;definition&quot;: &quot;A subjective assessment of the severity of the condition as evaluated by the clinician.&quot;,\n  &quot;comment&quot;: &quot;Coding of the severity with a terminology is preferred, where possible.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.severity&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ConditionSeverity&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;preferred&quot;,\n    &quot;description&quot;: &quot;A subjective assessment of the severity of the condition as evaluated by the clinician.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/condition-severity&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.grade&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 272141005 |Severities|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PRB-26 / ABS-3&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;Can be pre/post-coordinated into value.  Or ./inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\\&quot;severity\\&quot;].value&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-attr&quot;,\n      &quot;map&quot;: &quot;246112005&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.code</td><td>1..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.code&quot;,\n  &quot;path&quot;: &quot;Condition.code&quot;,\n  &quot;short&quot;: &quot;Identification of the condition, problem or diagnosis&quot;,\n  &quot;definition&quot;: &quot;Identification of the condition, problem or diagnosis.&quot;,\n  &quot;requirements&quot;: &quot;0..1 to account for primarily narrative only resources.&quot;,\n  &quot;alias&quot;: [\n    &quot;type&quot;\n  ],\n  &quot;min&quot;: 1,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.code&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ConditionKind&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;example&quot;,\n    &quot;description&quot;: &quot;Identification of the condition or diagnosis.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/condition-code&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.code&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.what[x]&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;code 246090004 |Associated finding| (&lt; 404684003 |Clinical finding| MINUS\\n&lt;&lt; 420134006 |Propensity to adverse reactions| MINUS \\n&lt;&lt; 473010000 |Hypersensitivity condition| MINUS \\n&lt;&lt; 79899007 |Drug interaction| MINUS\\n&lt;&lt; 69449002 |Drug action| MINUS \\n&lt;&lt; 441742003 |Evaluation finding| MINUS \\n&lt;&lt; 307824009 |Administrative status| MINUS \\n&lt;&lt; 385356007 |Tumor stage finding|) \\nOR &lt; 413350009 |Finding with explicit context|\\nOR &lt; 272379006 |Event|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PRB-3&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.value&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-attr&quot;,\n      &quot;map&quot;: &quot;246090004&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.bodySite</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.bodySite&quot;,\n  &quot;path&quot;: &quot;Condition.bodySite&quot;,\n  &quot;short&quot;: &quot;Anatomical location, if relevant&quot;,\n  &quot;definition&quot;: &quot;The anatomical location where this condition manifests itself.&quot;,\n  &quot;comment&quot;: &quot;Only used if not implicit in code found in Condition.code. If the use case requires attributes from the BodySite resource (e.g. to identify and track separately) then use the standard extension [bodySite](extension-bodysite.html).  May be a summary code, or a reference to a very precise definition of the location, or both.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.bodySite&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;BodySite&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;example&quot;,\n    &quot;description&quot;: &quot;Codes describing anatomical locations. May include laterality.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/body-site&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 442083009  |Anatomical or acquired body structure|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.targetBodySiteCode&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-attr&quot;,\n      &quot;map&quot;: &quot;363698007&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.subject</td><td>1..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.subject&quot;,\n  &quot;path&quot;: &quot;Condition.subject&quot;,\n  &quot;short&quot;: &quot;Who has the condition?&quot;,\n  &quot;definition&quot;: &quot;Indicates the patient or group who the condition record is associated with.&quot;,\n  &quot;requirements&quot;: &quot;Group is typically used for veterinary or public health use cases.&quot;,\n  &quot;alias&quot;: [\n    &quot;patient&quot;\n  ],\n  &quot;min&quot;: 1,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.subject&quot;,\n    &quot;min&quot;: 1,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Reference&quot;,\n      &quot;targetProfile&quot;: [\n        &quot;http://hl7.org/fhir/StructureDefinition/Patient&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/Group&quot;\n      ]\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.subject&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.subject[x]&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PID-3&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.participation[typeCode=SBJ].role[classCode=PAT]&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.subject&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.encounter</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.encounter&quot;,\n  &quot;path&quot;: &quot;Condition.encounter&quot;,\n  &quot;short&quot;: &quot;Encounter created as part of&quot;,\n  &quot;definition&quot;: &quot;The Encounter during which this Condition was created or to which the creation of this record is tightly associated.&quot;,\n  &quot;comment&quot;: &quot;This will typically be the encounter the event occurred within, but some activities may be initiated prior to or after the official completion of an encounter but still be tied to the context of the encounter. This record indicates the encounter this particular record is associated with.  In the case of a \\&quot;new\\&quot; diagnosis reflecting ongoing/revised information about the condition, this might be distinct from the first encounter in which the underlying condition was first \\&quot;known\\&quot;.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.encounter&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Reference&quot;,\n      &quot;targetProfile&quot;: [\n        &quot;http://hl7.org/fhir/StructureDefinition/Encounter&quot;\n      ]\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;mustSupport&quot;: true,\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.context&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.context&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PV1-19 (+PV1-54)&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.inboundRelationship[typeCode=COMP].source[classCode=ENC, moodCode=EVN]&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.onset[x]</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.onset[x]&quot;,\n  &quot;path&quot;: &quot;Condition.onset[x]&quot;,\n  &quot;short&quot;: &quot;Estimated or actual date,  date-time, or age&quot;,\n  &quot;definition&quot;: &quot;Estimated or actual date or date-time  the condition began, in the opinion of the clinician.&quot;,\n  &quot;comment&quot;: &quot;Age is generally used when the patient reports an age at which the Condition began to occur.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.onset[x]&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;dateTime&quot;\n    },\n    {\n      &quot;code&quot;: &quot;Age&quot;\n    },\n    {\n      &quot;code&quot;: &quot;Period&quot;\n    },\n    {\n      &quot;code&quot;: &quot;Range&quot;\n    },\n    {\n      &quot;code&quot;: &quot;string&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.occurrence[x]&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.init&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PRB-16&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.effectiveTime.low or .inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\\&quot;age at onset\\&quot;].value&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.abatement[x]</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.abatement[x]&quot;,\n  &quot;path&quot;: &quot;Condition.abatement[x]&quot;,\n  &quot;short&quot;: &quot;When in resolution/remission&quot;,\n  &quot;definition&quot;: &quot;The date or estimated date that the condition resolved or went into remission. This is called \\&quot;abatement\\&quot; because of the many overloaded connotations associated with \\&quot;remission\\&quot; or \\&quot;resolution\\&quot; - Conditions are never really resolved, but they can abate.&quot;,\n  &quot;comment&quot;: &quot;There is no explicit distinction between resolution and remission because in many cases the distinction is not clear. Age is generally used when the patient reports an age at which the Condition abated.  If there is no abatement element, it is unknown whether the condition has resolved or entered remission; applications and users should generally assume that the condition is still valid.  When abatementString exists, it implies the condition is abated.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.abatement[x]&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;dateTime&quot;\n    },\n    {\n      &quot;code&quot;: &quot;Age&quot;\n    },\n    {\n      &quot;code&quot;: &quot;Period&quot;\n    },\n    {\n      &quot;code&quot;: &quot;Range&quot;\n    },\n    {\n      &quot;code&quot;: &quot;string&quot;\n    }\n  ],\n  &quot;condition&quot;: [\n    &quot;con-4&quot;\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.done[x]&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.effectiveTime.high or .inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\\&quot;age at remission\\&quot;].value or .inboundRelationship[typeCode=SUBJ]source[classCode=CONC, moodCode=EVN].status=completed&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.recordedDate</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.recordedDate&quot;,\n  &quot;path&quot;: &quot;Condition.recordedDate&quot;,\n  &quot;short&quot;: &quot;Date record was first recorded&quot;,\n  &quot;definition&quot;: &quot;The recordedDate represents when this particular Condition record was created in the system, which is often a system-generated date.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.recordedDate&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;dateTime&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;mustSupport&quot;: true,\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.recorded&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;REL-11&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.participation[typeCode=AUT].time&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.recorder</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.recorder&quot;,\n  &quot;path&quot;: &quot;Condition.recorder&quot;,\n  &quot;short&quot;: &quot;Who recorded the condition&quot;,\n  &quot;definition&quot;: &quot;Individual who recorded the record and takes responsibility for its content.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.recorder&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Reference&quot;,\n      &quot;targetProfile&quot;: [\n        &quot;http://hl7.org/fhir/StructureDefinition/Practitioner&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/PractitionerRole&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/Patient&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/RelatedPerson&quot;\n      ]\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.author&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.participation[typeCode=AUT].role&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.asserter</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.asserter&quot;,\n  &quot;path&quot;: &quot;Condition.asserter&quot;,\n  &quot;short&quot;: &quot;Person who asserts this condition&quot;,\n  &quot;definition&quot;: &quot;Individual who is making the condition statement.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.asserter&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Reference&quot;,\n      &quot;targetProfile&quot;: [\n        &quot;http://hl7.org/fhir/StructureDefinition/Practitioner&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/PractitionerRole&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/Patient&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/RelatedPerson&quot;\n      ]\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.source&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;REL-7.1 identifier + REL-7.12 type code&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.participation[typeCode=INF].role&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.stage</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.stage&quot;,\n  &quot;path&quot;: &quot;Condition.stage&quot;,\n  &quot;short&quot;: &quot;Stage/grade, usually assessed formally&quot;,\n  &quot;definition&quot;: &quot;Clinical stage or grade of a condition. May include formal severity assessments.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.stage&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;BackboneElement&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;con-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Stage SHALL have summary or assessment&quot;,\n      &quot;expression&quot;: &quot;summary.exists() or assessment.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:summary) or exists(f:assessment)&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;./inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\\&quot;stage/grade\\&quot;]&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.stage.id</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.stage.id&quot;,\n  &quot;path&quot;: &quot;Condition.stage.id&quot;,\n  &quot;representation&quot;: [\n    &quot;xmlAttr&quot;\n  ],\n  &quot;short&quot;: &quot;Unique id for inter-element referencing&quot;,\n  &quot;definition&quot;: &quot;Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Element.id&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;http://hl7.org/fhirpath/System.String&quot;,\n      &quot;extension&quot;: [\n        {\n          &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type&quot;,\n          &quot;valueUrl&quot;: &quot;string&quot;\n        }\n      ]\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;n/a&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.stage.extension</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.stage.extension&quot;,\n  &quot;path&quot;: &quot;Condition.stage.extension&quot;,\n  &quot;short&quot;: &quot;Additional content defined by implementations&quot;,\n  &quot;definition&quot;: &quot;May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.&quot;,\n  &quot;comment&quot;: &quot;There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.&quot;,\n  &quot;alias&quot;: [\n    &quot;extensions&quot;,\n    &quot;user content&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Element.extension&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Extension&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ext-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Must have either extensions or value[x], not both&quot;,\n      &quot;expression&quot;: &quot;extension.exists() != value.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:extension)!=exists(f:*[starts-with(local-name(.), \\&quot;value\\&quot;)])&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Extension&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;n/a&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.stage.modifierExtension</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.stage.modifierExtension&quot;,\n  &quot;path&quot;: &quot;Condition.stage.modifierExtension&quot;,\n  &quot;short&quot;: &quot;Extensions that cannot be ignored even if unrecognized&quot;,\n  &quot;definition&quot;: &quot;May be used to represent additional information that is not part of the basic definition of the element and that modifies the understanding of the element in which it is contained and/or the understanding of the containing element&#39;s descendants. Usually modifier elements provide negation or qualification. To make the use of extensions safe and manageable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension. Applications processing a resource are required to check for modifier extensions.\\n\\nModifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).&quot;,\n  &quot;comment&quot;: &quot;There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.&quot;,\n  &quot;requirements&quot;: &quot;Modifier extensions allow for extensions that *cannot* be safely ignored to be clearly distinguished from the vast majority of extensions which can be safely ignored.  This promotes interoperability by eliminating the need for implementers to prohibit the presence of extensions. For further information, see the [definition of modifier extensions](extensibility.html#modifierExtension).&quot;,\n  &quot;alias&quot;: [\n    &quot;extensions&quot;,\n    &quot;user content&quot;,\n    &quot;modifiers&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;BackboneElement.modifierExtension&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Extension&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ext-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Must have either extensions or value[x], not both&quot;,\n      &quot;expression&quot;: &quot;extension.exists() != value.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:extension)!=exists(f:*[starts-with(local-name(.), \\&quot;value\\&quot;)])&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Extension&quot;\n    }\n  ],\n  &quot;isModifier&quot;: true,\n  &quot;isModifierReason&quot;: &quot;Modifier extensions are expected to modify the meaning or interpretation of the element that contains them&quot;,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;N/A&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.stage.summary</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.stage.summary&quot;,\n  &quot;path&quot;: &quot;Condition.stage.summary&quot;,\n  &quot;short&quot;: &quot;Simple summary (disease specific)&quot;,\n  &quot;definition&quot;: &quot;A simple summary of the stage such as \\&quot;Stage 3\\&quot;. The determination of the stage is disease-specific.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.stage.summary&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;condition&quot;: [\n    &quot;con-1&quot;\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ConditionStage&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;example&quot;,\n    &quot;description&quot;: &quot;Codes describing condition stages (e.g. Cancer stages).&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/condition-stage&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 254291000 |Staging and scales|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;PRB-14&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.value&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.stage.assessment</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.stage.assessment&quot;,\n  &quot;path&quot;: &quot;Condition.stage.assessment&quot;,\n  &quot;short&quot;: &quot;Formal record of assessment&quot;,\n  &quot;definition&quot;: &quot;Reference to a formal record of the evidence on which the staging assessment is based.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.stage.assessment&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Reference&quot;,\n      &quot;targetProfile&quot;: [\n        &quot;http://hl7.org/fhir/StructureDefinition/ClinicalImpression&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/DiagnosticReport&quot;,\n        &quot;http://hl7.org/fhir/StructureDefinition/Observation&quot;\n      ]\n    }\n  ],\n  &quot;condition&quot;: [\n    &quot;con-1&quot;\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.self&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.stage.type</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.stage.type&quot;,\n  &quot;path&quot;: &quot;Condition.stage.type&quot;,\n  &quot;short&quot;: &quot;Kind of staging&quot;,\n  &quot;definition&quot;: &quot;The kind of staging, such as pathological or clinical staging.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.stage.type&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ConditionStageType&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;example&quot;,\n    &quot;description&quot;: &quot;Codes describing the kind of condition staging (e.g. clinical or pathological).&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/condition-stage-type&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;./inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\\&quot;stage type\\&quot;]&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.evidence</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.evidence&quot;,\n  &quot;path&quot;: &quot;Condition.evidence&quot;,\n  &quot;short&quot;: &quot;Supporting evidence&quot;,\n  &quot;definition&quot;: &quot;Supporting evidence / manifestations that are the basis of the Condition&#39;s verification status, such as evidence that confirmed or refuted the condition.&quot;,\n  &quot;comment&quot;: &quot;The evidence may be a simple list of coded symptoms/manifestations, or references to observations or formal assessments, or both.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.evidence&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;BackboneElement&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;con-2&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;evidence SHALL have code or details&quot;,\n      &quot;expression&quot;: &quot;code.exists() or detail.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:code) or exists(f:detail)&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.outboundRelationship[typeCode=SPRT].target[classCode=OBS, moodCode=EVN]&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.evidence.id</td><td>0..1</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.evidence.id&quot;,\n  &quot;path&quot;: &quot;Condition.evidence.id&quot;,\n  &quot;representation&quot;: [\n    &quot;xmlAttr&quot;\n  ],\n  &quot;short&quot;: &quot;Unique id for inter-element referencing&quot;,\n  &quot;definition&quot;: &quot;Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;1&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Element.id&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;1&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;http://hl7.org/fhirpath/System.String&quot;,\n      &quot;extension&quot;: [\n        {\n          &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type&quot;,\n          &quot;valueUrl&quot;: &quot;string&quot;\n        }\n      ]\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;n/a&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.evidence.extension</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.evidence.extension&quot;,\n  &quot;path&quot;: &quot;Condition.evidence.extension&quot;,\n  &quot;short&quot;: &quot;Additional content defined by implementations&quot;,\n  &quot;definition&quot;: &quot;May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.&quot;,\n  &quot;comment&quot;: &quot;There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.&quot;,\n  &quot;alias&quot;: [\n    &quot;extensions&quot;,\n    &quot;user content&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Element.extension&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Extension&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ext-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Must have either extensions or value[x], not both&quot;,\n      &quot;expression&quot;: &quot;extension.exists() != value.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:extension)!=exists(f:*[starts-with(local-name(.), \\&quot;value\\&quot;)])&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Extension&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;n/a&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.evidence.modifierExtension</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.evidence.modifierExtension&quot;,\n  &quot;path&quot;: &quot;Condition.evidence.modifierExtension&quot;,\n  &quot;short&quot;: &quot;Extensions that cannot be ignored even if unrecognized&quot;,\n  &quot;definition&quot;: &quot;May be used to represent additional information that is not part of the basic definition of the element and that modifies the understanding of the element in which it is contained and/or the understanding of the containing element&#39;s descendants. Usually modifier elements provide negation or qualification. To make the use of extensions safe and manageable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension. Applications processing a resource are required to check for modifier extensions.\\n\\nModifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).&quot;,\n  &quot;comment&quot;: &quot;There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.&quot;,\n  &quot;requirements&quot;: &quot;Modifier extensions allow for extensions that *cannot* be safely ignored to be clearly distinguished from the vast majority of extensions which can be safely ignored.  This promotes interoperability by eliminating the need for implementers to prohibit the presence of extensions. For further information, see the [definition of modifier extensions](extensibility.html#modifierExtension).&quot;,\n  &quot;alias&quot;: [\n    &quot;extensions&quot;,\n    &quot;user content&quot;,\n    &quot;modifiers&quot;\n  ],\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;BackboneElement.modifierExtension&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Extension&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    },\n    {\n      &quot;key&quot;: &quot;ext-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;Must have either extensions or value[x], not both&quot;,\n      &quot;expression&quot;: &quot;extension.exists() != value.exists()&quot;,\n      &quot;xpath&quot;: &quot;exists(f:extension)!=exists(f:*[starts-with(local-name(.), \\&quot;value\\&quot;)])&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Extension&quot;\n    }\n  ],\n  &quot;isModifier&quot;: true,\n  &quot;isModifierReason&quot;: &quot;Modifier extensions are expected to modify the meaning or interpretation of the element that contains them&quot;,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;N/A&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.evidence.code</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.evidence.code&quot;,\n  &quot;path&quot;: &quot;Condition.evidence.code&quot;,\n  &quot;short&quot;: &quot;Manifestation/symptom&quot;,\n  &quot;definition&quot;: &quot;A manifestation or symptom that led to the recording of this condition.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.evidence.code&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;CodeableConcept&quot;\n    }\n  ],\n  &quot;condition&quot;: [\n    &quot;con-2&quot;\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;binding&quot;: {\n    &quot;extension&quot;: [\n      {\n        &quot;url&quot;: &quot;http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName&quot;,\n        &quot;valueString&quot;: &quot;ManifestationOrSymptom&quot;\n      }\n    ],\n    &quot;strength&quot;: &quot;example&quot;,\n    &quot;description&quot;: &quot;Codes that describe the manifestation or symptoms of a condition.&quot;,\n    &quot;valueSet&quot;: &quot;http://hl7.org/fhir/ValueSet/manifestation-or-symptom&quot;\n  },\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.reasonCode&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.why[x]&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;sct-concept&quot;,\n      &quot;map&quot;: &quot;&lt; 404684003 |Clinical finding|&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;[code=\\&quot;diagnosis\\&quot;].value&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.evidence.detail</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.evidence.detail&quot;,\n  &quot;path&quot;: &quot;Condition.evidence.detail&quot;,\n  &quot;short&quot;: &quot;Supporting information found elsewhere&quot;,\n  &quot;definition&quot;: &quot;Links to other relevant information, including pathology reports.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.evidence.detail&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Reference&quot;,\n      &quot;targetProfile&quot;: [\n        &quot;http://hl7.org/fhir/StructureDefinition/Resource&quot;\n      ]\n    }\n  ],\n  &quot;condition&quot;: [\n    &quot;con-2&quot;\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: true,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;w5&quot;,\n      &quot;map&quot;: &quot;FiveWs.why[x]&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.self&quot;\n    }\n  ]\n}</pre></td></tr><tr><td>Condition.note</td><td>0..*</td><td><pre>{\n  &quot;id&quot;: &quot;Condition.note&quot;,\n  &quot;path&quot;: &quot;Condition.note&quot;,\n  &quot;short&quot;: &quot;Additional information about the Condition&quot;,\n  &quot;definition&quot;: &quot;Additional information about the Condition. This is a general notes/comments entry  for description of the Condition, its diagnosis and prognosis.&quot;,\n  &quot;min&quot;: 0,\n  &quot;max&quot;: &quot;*&quot;,\n  &quot;base&quot;: {\n    &quot;path&quot;: &quot;Condition.note&quot;,\n    &quot;min&quot;: 0,\n    &quot;max&quot;: &quot;*&quot;\n  },\n  &quot;type&quot;: [\n    {\n      &quot;code&quot;: &quot;Annotation&quot;\n    }\n  ],\n  &quot;constraint&quot;: [\n    {\n      &quot;key&quot;: &quot;ele-1&quot;,\n      &quot;severity&quot;: &quot;error&quot;,\n      &quot;human&quot;: &quot;All FHIR elements must have a @value or children&quot;,\n      &quot;expression&quot;: &quot;hasValue() or (children().count() &gt; id.count())&quot;,\n      &quot;xpath&quot;: &quot;@value|f:*|h:div&quot;,\n      &quot;source&quot;: &quot;http://hl7.org/fhir/StructureDefinition/Element&quot;\n    }\n  ],\n  &quot;isModifier&quot;: false,\n  &quot;isSummary&quot;: false,\n  &quot;mapping&quot;: [\n    {\n      &quot;identity&quot;: &quot;workflow&quot;,\n      &quot;map&quot;: &quot;Event.note&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;v2&quot;,\n      &quot;map&quot;: &quot;NTE child of PRB&quot;\n    },\n    {\n      &quot;identity&quot;: &quot;rim&quot;,\n      &quot;map&quot;: &quot;.inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=\\&quot;annotation\\&quot;].value&quot;\n    }\n  ]\n}</pre></td></tr></tbody></table></div>"
+  }
+}
