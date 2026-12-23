@@ -1,0 +1,130 @@
+{
+  "destination": "https://amcdr.sandbox.hygeoniq.com/",
+  "workflow": "Semantic Studio / Repository / FHIR SDs",
+  "clinicalApproval": false,
+  "registeredContentReadback": "not_yet_verified",
+  "registryVisibility": "all_eleven_names_visible_in_mapping_target_selector",
+  "imports": [
+    {
+      "key": "phd-hyq-diagnosis",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQDiagnosis.json",
+      "sourceSha256": "f07c7ba92d2483d910cbd8b153d0bb2080ca58b238ef3ec10a3e0ae7b3471109",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQDiagnosis",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-dispensing",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQDispensing.json",
+      "sourceSha256": "224bdc14f2f1982ce695d2079bc6378c5f5aadc60e1eb15faffda29feb84171e",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQDispensing",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-encounter",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQEncounter.json",
+      "sourceSha256": "360b97745c7acb9030546642fec25e218c7bfde96b4e8d960465b2b49a0dc929",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQEncounter",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-episodes",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQEpisodes.json",
+      "sourceSha256": "c029077370b7b3c50e48ba8ab8c36c4a5540dc0603c7bc85d33d57d0ee252168",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQEpisodes",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-patient",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQPatient.json",
+      "sourceSha256": "b68f0f27846c4c0704d6d71ec3950359a6f793d1e1cd5cc02ef33d09ec40aa94",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQPatient",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-prescribing",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQPrescribing.json",
+      "sourceSha256": "46ed45b791cde81e18d89026f71470428c5d098bd960f8a32506e2fd4cf271b2",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQPrescribing",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-reported-use",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQReportedUse.json",
+      "sourceSha256": "834ddb45715a52367e037ef260748414f3e76e79232e588a001f55dc92ea6c91",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQReportedUse",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-requests",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQRequests.json",
+      "sourceSha256": "db7525e9810ccd5d4407bd86d860a7d0ea8ce095970e3327d00fcfc47d8b4f8a",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQRequests",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-response",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQResponse.json",
+      "sourceSha256": "6e42d1b35142ad0658f6fb784ccb16d68b0194d4081077d6be5930af027d5808",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQResponse",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-scales",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQScales.json",
+      "sourceSha256": "b09c885b96cdaeca678d8ac610a0ff1a8d9ba39a2809aa6ea70066e6aef9bc08",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQScales",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    },
+    {
+      "key": "phd-hyq-symptoms",
+      "sourcePath": "phd_project/fhir/fsh-generated/resources/StructureDefinition-HYQSymptoms.json",
+      "sourceSha256": "90e12b5f3f0a91ebedb8c2f772b8712f44719925d38ff4280b0becf1aed49360",
+      "canonical": "https://hygeoniq.com/fhir/StructureDefinition/HYQSymptoms",
+      "sourceVersion": "0.1.0",
+      "outcome": "upload_success_reported_by_UI_and_visible_in_registry",
+      "registeredRevisionUuid": null,
+      "registeredChecksum": null,
+      "sourceFileChanged": false
+    }
+  ]
+}
