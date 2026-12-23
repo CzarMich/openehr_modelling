@@ -50,6 +50,25 @@
       "rm_structure_profile": "PASS",
       "web_template_generation": "PASS"
     },
+    "languageValidation": {
+      "excluded_languages_reported": true,
+      "invented_translations": false,
+      "original_translations_location": "hash_pinned_dependency_sources",
+      "original_translations_preserved": true,
+      "output_language_policy": "complete_languages_only",
+      "output_languages": [
+        "ca",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "nb",
+        "sv"
+      ],
+      "primary_language": "en",
+      "primary_language_terms": "PASS",
+      "secondary_translations": "OPEN_FINDINGS"
+    },
     "limitations": [
       "Explicit legacy compatibility profile; not complete AOM conformance.",
       "Unsupported OET/ADL constructs fail closed. No external modeller round-trip qualification is inferred."
@@ -59,19 +78,19 @@
       "source": "openEHR/specifications-ITS-XML",
       "status": "PASS"
     },
-    "outputSha256": "a7af84fbee2a41affbf86b0b61df9337f8c86406426dd214f6e9b34ac5a08818",
+    "outputSha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/diagnosis.opt",
-      "sha256": "a7af84fbee2a41affbf86b0b61df9337f8c86406426dd214f6e9b34ac5a08818"
+      "sha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6"
     },
     {
       "kind": "web_template",
       "path": "data/json/web-templates/diagnosis.webtemplate.json",
-      "sha256": "6de18bba08e73f5d5fe77461f7a45ae5b2074341fd7af0086632e3baba99745e"
+      "sha256": "3acead7a88b5236eb0963b1c7c663d89a6920b5f9d6ec962520c013b8c2b8fac"
     }
   ],
   "schema": "openehr-template-package/2",
