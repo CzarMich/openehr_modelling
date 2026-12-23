@@ -1,5 +1,5 @@
 {
-  "status": "GIT_VERIFIED_PENDING_REGISTRY_REVISION",
+  "status": "REGISTERED_EXACT_READBACK_CONFIRMED",
   "clinicalApproval": false,
   "sourceCommit": "1c26823ca9d4530c45d725d08a3c3f99c182cddd",
   "sourcePath": "phd_project/openehr/templates/oet/diagnosis.oet",
@@ -184,10 +184,20 @@
   "qualifierEditorialProvenance": "phd_project/openehr/provenance/ckm/openEHR-EHR-CLUSTER.problem_qualifier.v2.local-revision.json",
   "registry": {
     "key": "phd-diagnosis",
-    "currentRegisteredVersion": "0.1.0",
-    "currentRegisteredOptSha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
-    "latestGitRevisionImported": false,
-    "blocker": "Authenticated AMCDR browser session requires user sign-in."
+    "currentRegisteredVersion": "0.1.1",
+    "currentRegisteredOptSha256": "636080a3cde8dff7203786d42d2a8c8ec3e4175592260450a6f1685f99b6ca85",
+    "latestGitRevisionImported": true,
+    "registrationMethod": "authenticated_browser_ui",
+    "uploadAcknowledgement": "Template saved",
+    "libraryVersionCount": 2,
+    "previousVersion": "0.1.0",
+    "previousVersionStatus": "Superseded",
+    "storedCompositions": 0,
+    "persistedSourceReadback": "PASS",
+    "readbackMethod": "authenticated browser Export OPT and downloaded file SHA-256",
+    "readbackSha256": "636080a3cde8dff7203786d42d2a8c8ec3e4175592260450a6f1685f99b6ca85",
+    "observationUtc": "2026-12-23T22:46:33.757964+00:00",
+    "registryRevisionUuid": null
   },
   "mappingExecuted": false,
   "cqlDataContractValidation": "not_run",
@@ -195,6 +205,6 @@
     "Secondary translations remain incomplete; original multilingual sources are retained and this package exports English.",
     "External terminology bindings and clinical review remain open.",
     "Exact final metadata-only revision has native/Git/CDR validation evidence; Designer parser/tree check was performed on the preceding clinically identical status revision.",
-    "Latest source revision is not yet registered in AMCDR; mapping revision pins and runtime projection are outstanding."
+    "Exact registry revision UUID pins, runtime mapping projection and CQL retrieval remain outstanding; registration is not mapping activation or clinical approval."
   ]
 }

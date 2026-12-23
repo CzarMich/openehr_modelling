@@ -13,8 +13,8 @@
         "registryKey": "phd-diagnosis",
         "registryRevisionUuid": null
       },
-      "finding": "The latest same-path diagnosis revision preserves original diagnosis constraints and includes the coded qualifier. Exact Git OPT passes seven deployed AMCDR stateless validation cases. The registry still holds the previous 0.1.0 source; do not activate a mapping against a stale source revision.",
-      "status": "SOURCE_REVISION_VALIDATED_AWAITING_REGISTRATION",
+      "finding": "The latest diagnosis source is registered as phd-diagnosis v0.1.1, with exact exported OPT checksum readback matching Git. Seven stateless synthetic validation cases passed. HYQDiagnosis remains a candidate; exact registry revision UUID pins, complete source coverage and runtime projection are not qualified.",
+      "status": "SOURCE_REGISTERED_MAPPING_PROPOSED",
       "coverageValidation": "not_run",
       "target": {
         "id": "HYQDiagnosis",
@@ -39,13 +39,24 @@
       ],
       "registeredSource": {
         "path": "phd_project/openehr/templates/opt/diagnosis.opt",
-        "sha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
-        "sourceCommit": "a5a70817e97390c50d525c947697ee1db934ddb0",
+        "sha256": "636080a3cde8dff7203786d42d2a8c8ec3e4175592260450a6f1685f99b6ca85",
+        "sourceCommit": "1c26823ca9d4530c45d725d08a3c3f99c182cddd",
         "registryKey": "phd-diagnosis",
         "registryRevisionUuid": null,
-        "semanticVersion": "0.1.0",
+        "semanticVersion": "0.1.1",
         "persistedSourceReadback": "PASS"
-      }
+      },
+      "registeredSourceHistory": [
+        {
+          "path": "phd_project/openehr/templates/opt/diagnosis.opt",
+          "sha256": "d1ab7e7581c40e300d89e89bc215fd34b51d356982269ff5418c2a4d662903f6",
+          "sourceCommit": "a5a70817e97390c50d525c947697ee1db934ddb0",
+          "registryKey": "phd-diagnosis",
+          "registryRevisionUuid": null,
+          "semanticVersion": "0.1.0",
+          "persistedSourceReadback": "PASS"
+        }
+      ]
     },
     {
       "key": "phd-medication-prescription",
