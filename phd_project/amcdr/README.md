@@ -53,3 +53,9 @@ HYQPatient is for patient identity and subject references. HYQEncounter provides
 5. Check synthetic positive and negative cases, then review the mappings before any clinical activation.
 
 The mapping plan is a proposal, not an executable mapping. No clinical compositions, patient data or approvals were created. Optional translation gaps remain visible findings; no translations or terminology codes were invented.
+
+## Diagnosis status revision
+
+The same diagnosis.oet path now includes the published Problem/Diagnosis archetype and its nested coded qualifier. The qualifier has a documented local editorial revision for two missing English answer descriptions; original CKM bytes, translations, clinical constraints and upstream notices are retained. The final metadata revision is commit 1c26823ca9d4530c45d725d08a3c3f99c182cddd, with stable logical identity and a fresh revision UUID. See diagnosis-status-revision.json for exact hashes, structural comparison normalizations, seven passing stateless CDR cases and the Designer parse/tree check on the preceding clinically identical status revision.
+
+This newer Git OPT has not replaced the registered phd-diagnosis v0.1.0 artifact yet: AMCDR browser sign-in is pending. Do not execute a mapping using the newer Git source with the old registered version. Clinical approval, terminology qualification, semantic Designer export comparison and persisted projection/CQL checks remain outstanding.
