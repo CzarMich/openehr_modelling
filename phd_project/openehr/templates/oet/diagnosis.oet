@@ -1,5 +1,5 @@
 <template xmlns="openEHR/v1/Template">
-  <id>728ef178-d508-4cdb-bb9c-2baaf9fe2fd1</id>
+  <id>a98dd88a-64d9-4b8c-9eae-9a65f350be6c</id>
   <name>Diagnosis assessment</name>
   <description>
     <lifecycle_state>Initial</lifecycle_state>
@@ -10,6 +10,8 @@
     </details>
   </description>
   <definition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="COMPOSITION" archetype_id="openEHR-EHR-COMPOSITION.encounter.v1">
-    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.diagnosis_condition_coded_status.v0" path="/content" />
+    <Content xsi:type="EVALUATION" archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" path="/content">
+      <Items xsi:type="CLUSTER" archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" path="/data[at0001]/items[at0046]" />
+    </Content>
   </definition>
 </template>
