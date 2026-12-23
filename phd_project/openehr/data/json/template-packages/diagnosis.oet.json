@@ -89,14 +89,14 @@
       "source": "openEHR/specifications-ITS-XML",
       "status": "PASS"
     },
-    "outputSha256": "177d92847f7533fd9e2a7ba062370256f19d3ccd63496a2ce8f1a83eb814dc5a",
+    "outputSha256": "636080a3cde8dff7203786d42d2a8c8ec3e4175592260450a6f1685f99b6ca85",
     "profile": "OET14_COMPILATION_RM_STRUCTURE"
   },
   "generated": [
     {
       "kind": "opt",
       "path": "templates/opt/diagnosis.opt",
-      "sha256": "177d92847f7533fd9e2a7ba062370256f19d3ccd63496a2ce8f1a83eb814dc5a"
+      "sha256": "636080a3cde8dff7203786d42d2a8c8ec3e4175592260450a6f1685f99b6ca85"
     },
     {
       "kind": "web_template",
@@ -108,7 +108,7 @@
   "status": "DRAFT",
   "template": {
     "path": "templates/oet/diagnosis.oet",
-    "sha256": "c49836a951d214f3cb01e365ec9c651000d602013b61b0855f391b99d5ef0647"
+    "sha256": "d345af53af1ddee8e120a3e049ac1381abc1366d603075eadd997b116df2b1c1"
   },
   "versioning": "git-history-stable-paths"
 }
