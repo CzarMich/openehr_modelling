@@ -214,6 +214,112 @@
     "requiredTargetProfilesPerCompletedMapping": 1,
     "fullTemplateCoverageRequired": true,
     "unresolvedTargetMustRemainUnassigned": true,
-    "note": "Project design rule. Supporting resource profiles are dependencies and are not additional direct template mapping targets."
-  }
+    "note": "Project design rule. Supporting resource profiles are dependencies and are not additional direct template mapping targets.",
+    "versionPairing": "one immutable openEHR template revision to one designated FHIR profile revision",
+    "aggregateRepresentation": "Use a dedicated Bundle profile when full template coverage requires multiple FHIR resource types. Entry profiles are dependencies of the single designated target.",
+    "singleResourceCoverage": "Use an individual resource profile only after verifying full-template coverage.",
+    "secondaryFHIRImport": "A separate inbound mapping may be implemented and tested; the outbound mapping does not prove a reversible transformation."
+  },
+  "direction": "OPENEHR_TO_FHIR",
+  "primaryDataFlow": [
+    "openEHR form capture",
+    "validate composition against exact registered OPT revision",
+    "persist composition in AMCDR",
+    "apply version-pinned template-to-profile mapping",
+    "validate FHIR output against designated profile and dependencies",
+    "supply patient-scoped FHIR data to CQL",
+    "verify CQL retrieved facts against persisted source data"
+  ],
+  "scenarioSource": {
+    "filename": "Schizophrenia_Scenario_Bank_v0.2.docx",
+    "sha256": "c1dee508b526fceba04028e71e95bdda45c8c061fa127bfb1aa1c2ab78c77ac3",
+    "dataset": "synthetic research development fixtures",
+    "primaryCases": 60,
+    "independentBoundaryVariants": 30,
+    "clinicalApproval": false,
+    "reviewMethod": "Native DOCX text extraction; all clinical narratives, evaluation targets, variants and modelling inventory read. Visual page layout not assessed."
+  },
+  "scenarioAcceptanceRequirements": [
+    {
+      "cases": [
+        "SCH-001",
+        "SCH-013",
+        "SCH-016",
+        "SCH-020",
+        "BV-07"
+      ],
+      "requirement": "Retain episode identities, active ingredients, dose segments, clinician adequacy assessments and exposure evidence; duplicate prescriptions must not create additional trials."
+    },
+    {
+      "cases": [
+        "SCH-018",
+        "SCH-024",
+        "SCH-049",
+        "SCH-050",
+        "SCH-051",
+        "BV-26"
+      ],
+      "requirement": "Keep prescribing, dispensing, actual administration and reported intake distinct, preserving evidence source, dates and conflicts."
+    },
+    {
+      "cases": [
+        "SCH-025",
+        "SCH-026",
+        "SCH-030",
+        "BV-05",
+        "BV-13"
+      ],
+      "requirement": "Distinguish requested, offered, declined, completed and available-result states. Missing results are not normal findings."
+    },
+    {
+      "cases": [
+        "SCH-027",
+        "SCH-028",
+        "SCH-042",
+        "BV-14",
+        "BV-15",
+        "BV-16",
+        "BV-21"
+      ],
+      "requirement": "Preserve typed values, units, measurement context, corrected-version linkage and chronology. Validate supported unit conversions and reject invalid types or unsupported conversions."
+    },
+    {
+      "cases": [
+        "SCH-001",
+        "SCH-039",
+        "BV-20"
+      ],
+      "requirement": "Retain reported PANSS totals and AIMS item values with source, instrument identity and edition uncertainty; do not fabricate omitted items or scoring rules."
+    },
+    {
+      "cases": [
+        "SCH-009",
+        "SCH-054",
+        "SCH-058",
+        "BV-04",
+        "BV-27",
+        "BV-29"
+      ],
+      "requirement": "Keep preference, refusal, consent, capacity assessment, offer and uptake separate."
+    },
+    {
+      "cases": [
+        "BV-10",
+        "BV-18",
+        "BV-30"
+      ],
+      "requirement": "Check temporal ordering and patient identity isolation. Boundary variants remain isolated from their parent patient's primary record."
+    },
+    {
+      "cases": [
+        "SCH-037",
+        "SCH-043",
+        "SCH-045",
+        "SCH-047",
+        "SCH-056"
+      ],
+      "requirement": "Preserve suspicion, uncertainty, source context and pending review without turning them into confirmed diagnosis or causality."
+    }
+  ],
+  "cqlDataContractValidation": "not_run"
 }
